@@ -1,0 +1,15 @@
+{%- import "generator_macros.j2" as m with context -%}
+
+{%- macro render_case(case) -%}
+   int arr[] = {{ case.input.array | quote }};
+   size_t length = sizeof(arr) / sizeof(arr[0]);
+   {%- if not case.expect_error %}
+   TEST_ASSERT(&arr[{{ case.expected }}] == binary_search({{ case.input.value }}, arr, length));
+   {%- else %}
+   TEST_ASSERT(NULL == binary_search({{ case.input.value }}, arr, length));
+   {%- endif %}
+{%- endmacro -%}
+
+{{ m.includes() }}
+{{ m.fixtures() }}
+{{ m.render_suite(render_case) }}
