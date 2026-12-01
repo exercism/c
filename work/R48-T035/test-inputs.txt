@@ -1,0 +1,87 @@
+UUID: 9fbde8de-36b2-49de-baf2-cd42d6f28405
+TOML Description: 1
+Function: test_grains_on_square_1
+Input: {'square': 1}
+Expected: 1
+Included: True
+---
+
+UUID: ee1f30c2-01d8-4298-b25d-c677331b5e6d
+TOML Description: 2
+Function: test_grains_on_square_2
+Input: {'square': 2}
+Expected: 2
+Included: True
+---
+
+UUID: 10f45584-2fc3-4875-8ec6-666065d1163b
+TOML Description: 3
+Function: test_grains_on_square_3
+Input: {'square': 3}
+Expected: 4
+Included: True
+---
+
+UUID: a7cbe01b-36f4-4601-b053-c5f6ae055170
+TOML Description: 4
+Function: test_grains_on_square_4
+Input: {'square': 4}
+Expected: 8
+Included: True
+---
+
+UUID: c50acc89-8535-44e4-918f-b848ad2817d4
+TOML Description: 16
+Function: test_grains_on_square_16
+Input: {'square': 16}
+Expected: 32768
+Included: True
+---
+
+UUID: acd81b46-c2ad-4951-b848-80d15ed5a04f
+TOML Description: 32
+Function: test_grains_on_square_32
+Input: {'square': 32}
+Expected: 2147483648
+Included: True
+---
+
+UUID: c73b470a-5efb-4d53-9ac6-c5f6487f227b
+TOML Description: 64
+Function: test_grains_on_square_64
+Input: {'square': 64}
+Expected: 9223372036854775808
+Included: True
+---
+
+UUID: 1d47d832-3e85-4974-9466-5bd35af484e3
+TOML Description: square 0 raises an exception
+Function: test_square_0_is_invalid
+Input: {'square': 0}
+Expected: {'error': 'square must be between 1 and 64'}
+Included: True
+---
+
+UUID: 61974483-eeb2-465e-be54-ca5dde366453
+TOML Description: negative square raises an exception
+Function: test_negative_square_is_invalid
+Input: {'square': -1}
+Expected: {'error': 'square must be between 1 and 64'}
+Included: True
+---
+
+UUID: a95e4374-f32c-45a7-a10d-ffec475c012f
+TOML Description: square greater than 64 raises an exception
+Function: test_square_greater_than_64_is_invalid
+Input: {'square': 65}
+Expected: {'error': 'square must be between 1 and 64'}
+Included: True
+---
+
+UUID: 6eb07385-3659-4b45-a6be-9dc474222750
+TOML Description: returns the total number of grains on the board
+Function: test_returns_the_total_number_of_grains_on_the_board
+Input: {}
+Expected: 18446744073709551615
+Included: True
+---

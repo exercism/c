@@ -1,0 +1,41 @@
+Total canonical cases: 11
+Included: 11, Excluded: 0
+Executed cases: 11
+Canonical metadata check: verified (11 canonical UUIDs match)
+Learner stub unsolved: yes
+make clean exit code: 0
+make test exit code: 0
+
+IN-PROCESS TIMING & OVERHEAD (correctness asserted first):
+Compilation (cc -O2): 79.10 ms
+No-op process startup median (5 reps): 2.55 ms
+square(1): samples_ns=[1000, 0, 0, 0, 0] median_ns=0
+square(32): samples_ns=[0, 0, 0, 0, 0] median_ns=0
+square(64): samples_ns=[0, 0, 0, 0, 0] median_ns=0
+total(): samples_ns=[0, 0, 0, 0, 0] median_ns=0
+
+MAKE CLEAN OUTPUT:
+rm -rf *.o *.out *.out.dSYM
+
+
+TEST OUTPUT:
+Compiling tests.out
+./test_grains.c:81:test_grains_on_square_1:[42mPASS[00m
+./test_grains.c:82:test_grains_on_square_2:[42mPASS[00m
+./test_grains.c:83:test_grains_on_square_3:[42mPASS[00m
+./test_grains.c:84:test_grains_on_square_4:[42mPASS[00m
+./test_grains.c:85:test_grains_on_square_16:[42mPASS[00m
+./test_grains.c:86:test_grains_on_square_32:[42mPASS[00m
+./test_grains.c:87:test_grains_on_square_64:[42mPASS[00m
+./test_grains.c:88:test_square_0_is_invalid:[42mPASS[00m
+./test_grains.c:89:test_negative_square_is_invalid:[42mPASS[00m
+./test_grains.c:90:test_square_greater_than_64_is_invalid:[42mPASS[00m
+./test_grains.c:91:test_returns_the_total_number_of_grains_on_the_board:[42mPASS[00m
+
+-----------------------
+11 Tests 0 Failures 0 Ignored 
+[42mOK[00m
+
+
+ERRORS:
+None
