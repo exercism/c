@@ -1,0 +1,207 @@
+UUID: f99d4046-b429-4582-9324-f0bcac7ab51c
+Description: calculate transmit sequences -> empty message
+Function: test_transmit_sequence_empty_message
+Input: {'message': []}
+Expected: []
+Included: True
+---
+
+UUID: ee27ea2d-8999-4f23-9275-8f6879545f86
+Description: calculate transmit sequences -> 0x00 is transmitted as 0x0000
+Function: test_transmit_sequence_0x00_is_transmitted_as_0x0000
+Input: {'message': ['0x00']}
+Expected: ['0x00', '0x00']
+Included: True
+---
+
+UUID: 97f27f98-8020-402d-be85-f21ba54a6df0
+Description: calculate transmit sequences -> 0x02 is transmitted as 0x0300
+Function: test_transmit_sequence_0x02_is_transmitted_as_0x0300
+Input: {'message': ['0x02']}
+Expected: ['0x03', '0x00']
+Included: True
+---
+
+UUID: 24712fb9-0336-4e2f-835e-d2350f29c420
+Description: calculate transmit sequences -> 0x06 is transmitted as 0x0600
+Function: test_transmit_sequence_0x06_is_transmitted_as_0x0600
+Input: {'message': ['0x06']}
+Expected: ['0x06', '0x00']
+Included: True
+---
+
+UUID: 7630b5a9-dba1-4178-b2a0-4a376f7414e0
+Description: calculate transmit sequences -> 0x05 is transmitted as 0x0581
+Function: test_transmit_sequence_0x05_is_transmitted_as_0x0581
+Input: {'message': ['0x05']}
+Expected: ['0x05', '0x81']
+Included: True
+---
+
+UUID: ab4fe80b-ef8e-4a99-b4fb-001937af415d
+Description: calculate transmit sequences -> 0x29 is transmitted as 0x2881
+Function: test_transmit_sequence_0x29_is_transmitted_as_0x2881
+Input: {'message': ['0x29']}
+Expected: ['0x28', '0x81']
+Included: True
+---
+
+UUID: 4e200d84-593b-4449-b7c0-4de1b6a0955e
+Description: calculate transmit sequences -> 0xc001c0de is transmitted as 0xc000711be1
+Function: test_transmit_sequence_0xc001c0de_is_transmitted_as_0xc000711be1
+Input: {'message': ['0xc0', '0x01', '0xc0', '0xde']}
+Expected: ['0xc0', '0x00', '0x71', '0x1b', '0xe1']
+Included: True
+---
+
+UUID: fbc537e9-6b21-4f4a-8c2b-9cf9b702a9b7
+Description: calculate transmit sequences -> six byte message
+Function: test_transmit_sequence_six_byte_message
+Input: {'message': ['0x47', '0x72', '0x65', '0x61', '0x74', '0x21']}
+Expected: ['0x47', '0xb8', '0x99', '0xac', '0x17', '0xa0', '0x84']
+Included: True
+---
+
+UUID: d5b75adf-b5fc-4f77-b4ab-77653e30f07c
+Description: calculate transmit sequences -> seven byte message
+Function: test_transmit_sequence_seven_byte_message
+Input: {'message': ['0x47', '0x72', '0x65', '0x61', '0x74', '0x31', '0x21']}
+Expected: ['0x47', '0xb8', '0x99', '0xac', '0x17', '0xa0', '0xc5', '0x42']
+Included: True
+---
+
+UUID: 6d8b297b-da1d-435e-bcd7-55fbb1400e73
+Description: calculate transmit sequences -> eight byte message
+Function: test_transmit_sequence_eight_byte_message
+Input: {'message': ['0xc0', '0x01', '0x13', '0x37', '0xc0', '0xde', '0x21', '0x21']}
+Expected: ['0xc0', '0x00', '0x44', '0x66', '0x7d', '0x06', '0x78', '0x42', '0x21', '0x81']
+Included: True
+---
+
+UUID: 54a0642a-d5aa-490c-be89-8e171a0cab6f
+Description: calculate transmit sequences -> twenty byte message
+Function: test_transmit_sequence_twenty_byte_message
+Input: {'message': ['0x45', '0x78', '0x65', '0x72', '0x63', '0x69', '0x73', '0x6d', '0x20', '0x69', '0x73', '0x20', '0x61', '0x77', '0x65', '0x73', '0x6f', '0x6d', '0x65', '0x21']}
+Expected: ['0x44', '0xbd', '0x18', '0xaf', '0x27', '0x1b', '0xa5', '0xe7', '0x6c', '0x90', '0x1b', '0x2e', '0x33', '0x03', '0x84', '0xee', '0x65', '0xb8', '0xdb', '0xed', '0xd7', '0x28', '0x84']
+Included: True
+---
+
+UUID: 9a8084dd-3336-474c-90cb-8a852524604d
+Description: decode received messages -> empty message
+Function: test_decode_message_empty_message
+Input: {'message': []}
+Expected: []
+Included: True
+---
+
+UUID: 879af739-0094-4736-9127-bd441b1ddbbf
+Description: decode received messages -> zero message
+Function: test_decode_message_zero_message
+Input: {'message': ['0x00', '0x00']}
+Expected: ['0x00']
+Included: True
+---
+
+UUID: 7a89eeef-96c5-4329-a246-ec181a8e959a
+Description: decode received messages -> 0x0300 is decoded to 0x02
+Function: test_decode_message_0x0300_is_decoded_to_0x02
+Input: {'message': ['0x03', '0x00']}
+Expected: ['0x02']
+Included: True
+---
+
+UUID: 3e515af7-8b62-417f-960c-3454bca7f806
+Description: decode received messages -> 0x0581 is decoded to 0x05
+Function: test_decode_message_0x0581_is_decoded_to_0x05
+Input: {'message': ['0x05', '0x81']}
+Expected: ['0x05']
+Included: True
+---
+
+UUID: a1b4a3f7-9f05-4b7a-b86e-d7c6fc3f16a9
+Description: decode received messages -> 0x2881 is decoded to 0x29
+Function: test_decode_message_0x2881_is_decoded_to_0x29
+Input: {'message': ['0x28', '0x81']}
+Expected: ['0x29']
+Included: True
+---
+
+UUID: 2e99d617-4c91-4ad5-9217-e4b2447d6e4a
+Description: decode received messages -> first byte has wrong parity
+Function: test_decode_message_first_byte_has_wrong_parity
+Input: {'message': ['0x07', '0x00']}
+Expected: {'error': 'wrong parity'}
+Included: True
+---
+
+UUID: 507e212d-3dae-42e8-88b4-2223838ff8d2
+Description: decode received messages -> second byte has wrong parity
+Function: test_decode_message_second_byte_has_wrong_parity
+Input: {'message': ['0x03', '0x68']}
+Expected: {'error': 'wrong parity'}
+Included: True
+---
+
+UUID: b985692e-6338-46c7-8cea-bc38996d4dfd
+Description: decode received messages -> 0xcf4b00 is decoded to 0xce94
+Function: test_decode_message_0xcf4b00_is_decoded_to_0xce94
+Input: {'message': ['0xcf', '0x4b', '0x00']}
+Expected: ['0xce', '0x94']
+Included: True
+---
+
+UUID: 7a1f4d48-696d-4679-917c-21b7da3ff3fd
+Description: decode received messages -> 0xe2566500 is decoded to 0xe2ad90
+Function: test_decode_message_0xe2566500_is_decoded_to_0xe2ad90
+Input: {'message': ['0xe2', '0x56', '0x65', '0x00']}
+Expected: ['0xe2', '0xad', '0x90']
+Included: True
+---
+
+UUID: 467549dc-a558-443b-80c5-ff3d4eb305d4
+Description: decode received messages -> six byte message
+Function: test_decode_message_six_byte_message
+Input: {'message': ['0x47', '0xb8', '0x99', '0xac', '0x17', '0xa0', '0x84']}
+Expected: ['0x47', '0x72', '0x65', '0x61', '0x74', '0x21']
+Included: True
+---
+
+UUID: 1f3be5fb-093a-4661-9951-c1c4781c71ea
+Description: decode received messages -> seven byte message
+Function: test_decode_message_seven_byte_message
+Input: {'message': ['0x47', '0xb8', '0x99', '0xac', '0x17', '0xa0', '0xc5', '0x42']}
+Expected: ['0x47', '0x72', '0x65', '0x61', '0x74', '0x31', '0x21']
+Included: True
+---
+
+UUID: 6065b8b3-9dcd-45c9-918c-b427cfdb28c1
+Description: decode received messages -> last byte has wrong parity
+Function: test_decode_message_last_byte_has_wrong_parity
+Input: {'message': ['0x47', '0xb8', '0x99', '0xac', '0x17', '0xa0', '0xc5', '0x43']}
+Expected: {'error': 'wrong parity'}
+Included: True
+---
+
+UUID: 98af97b7-9cca-4c4c-9de3-f70e227a4cb1
+Description: decode received messages -> eight byte message
+Function: test_decode_message_eight_byte_message
+Input: {'message': ['0xc0', '0x00', '0x44', '0x66', '0x7d', '0x06', '0x78', '0x42', '0x21', '0x81']}
+Expected: ['0xc0', '0x01', '0x13', '0x37', '0xc0', '0xde', '0x21', '0x21']
+Included: True
+---
+
+UUID: aa7d4785-2bb9-43a4-a38a-203325c464fb
+Description: decode received messages -> twenty byte message
+Function: test_decode_message_twenty_byte_message
+Input: {'message': ['0x44', '0xbd', '0x18', '0xaf', '0x27', '0x1b', '0xa5', '0xe7', '0x6c', '0x90', '0x1b', '0x2e', '0x33', '0x03', '0x84', '0xee', '0x65', '0xb8', '0xdb', '0xed', '0xd7', '0x28', '0x84']}
+Expected: ['0x45', '0x78', '0x65', '0x72', '0x63', '0x69', '0x73', '0x6d', '0x20', '0x69', '0x73', '0x20', '0x61', '0x77', '0x65', '0x73', '0x6f', '0x6d', '0x65', '0x21']
+Included: True
+---
+
+UUID: 4c86e034-b066-42ac-8497-48f9bc1723c1
+Description: decode received messages -> wrong parity on 16th byte
+Function: test_decode_message_wrong_parity_on_16th_byte
+Input: {'message': ['0x44', '0xbd', '0x18', '0xaf', '0x27', '0x1b', '0xa5', '0xe7', '0x6c', '0x90', '0x1b', '0x2e', '0x33', '0x03', '0x84', '0xef', '0x65', '0xb8', '0xdb', '0xed', '0xd7', '0x28', '0x84']}
+Expected: {'error': 'wrong parity'}
+Included: True
+---

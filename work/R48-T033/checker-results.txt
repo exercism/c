@@ -1,0 +1,82 @@
+Total canonical cases: 26
+Included cases: 26, Excluded cases: 0
+Executed cases (original): 26
+Canonical metadata check: verified (26 canonical cases)
+Learner stub unsolved: yes
+Mutant: 'cur <<= 7 - bit_count;' -> 'cur <<= 0;'
+Rejecting UUID: 7630b5a9-dba1-4178-b2a0-4a376f7414e0 (test_transmit_sequence_0x05_is_transmitted_as_0x0581)
+Smallest spec 1-byte probe {0x01}: original=(len=2 bytes=0081) vs mutant=(len=2 bytes=0003)
+Original make test exit code: 0
+Mutant make test exit code: 2
+
+ORIGINAL TEST OUTPUT:
+Compiling tests.out
+./test_intergalactic_transmission.c:314:test_transmit_sequence_empty_message:[42mPASS[00m
+./test_intergalactic_transmission.c:315:test_transmit_sequence_0x00_is_transmitted_as_0x0000:[42mPASS[00m
+./test_intergalactic_transmission.c:316:test_transmit_sequence_0x02_is_transmitted_as_0x0300:[42mPASS[00m
+./test_intergalactic_transmission.c:317:test_transmit_sequence_0x06_is_transmitted_as_0x0600:[42mPASS[00m
+./test_intergalactic_transmission.c:318:test_transmit_sequence_0x05_is_transmitted_as_0x0581:[42mPASS[00m
+./test_intergalactic_transmission.c:319:test_transmit_sequence_0x29_is_transmitted_as_0x2881:[42mPASS[00m
+./test_intergalactic_transmission.c:320:test_transmit_sequence_0xc001c0de_is_transmitted_as_0xc000711be1:[42mPASS[00m
+./test_intergalactic_transmission.c:321:test_transmit_sequence_six_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:322:test_transmit_sequence_seven_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:323:test_transmit_sequence_eight_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:324:test_transmit_sequence_twenty_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:325:test_decode_message_empty_message:[42mPASS[00m
+./test_intergalactic_transmission.c:326:test_decode_message_zero_message:[42mPASS[00m
+./test_intergalactic_transmission.c:327:test_decode_message_0x0300_is_decoded_to_0x02:[42mPASS[00m
+./test_intergalactic_transmission.c:328:test_decode_message_0x0581_is_decoded_to_0x05:[42mPASS[00m
+./test_intergalactic_transmission.c:329:test_decode_message_0x2881_is_decoded_to_0x29:[42mPASS[00m
+./test_intergalactic_transmission.c:330:test_decode_message_first_byte_has_wrong_parity:[42mPASS[00m
+./test_intergalactic_transmission.c:331:test_decode_message_second_byte_has_wrong_parity:[42mPASS[00m
+./test_intergalactic_transmission.c:332:test_decode_message_0xcf4b00_is_decoded_to_0xce94:[42mPASS[00m
+./test_intergalactic_transmission.c:333:test_decode_message_0xe2566500_is_decoded_to_0xe2ad90:[42mPASS[00m
+./test_intergalactic_transmission.c:334:test_decode_message_six_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:335:test_decode_message_seven_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:336:test_decode_message_last_byte_has_wrong_parity:[42mPASS[00m
+./test_intergalactic_transmission.c:337:test_decode_message_eight_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:338:test_decode_message_twenty_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:339:test_decode_message_wrong_parity_on_16th_byte:[42mPASS[00m
+
+-----------------------
+26 Tests 0 Failures 0 Ignored 
+[42mOK[00m
+
+
+MUTANT TEST OUTPUT:
+Compiling tests.out
+./test_intergalactic_transmission.c:314:test_transmit_sequence_empty_message:[42mPASS[00m
+./test_intergalactic_transmission.c:315:test_transmit_sequence_0x00_is_transmitted_as_0x0000:[42mPASS[00m
+./test_intergalactic_transmission.c:316:test_transmit_sequence_0x02_is_transmitted_as_0x0300:[42mPASS[00m
+./test_intergalactic_transmission.c:317:test_transmit_sequence_0x06_is_transmitted_as_0x0600:[42mPASS[00m
+./test_intergalactic_transmission.c:69:test_transmit_sequence_0x05_is_transmitted_as_0x0581:[41mFAIL[00m: Element 1 Expected 129 Was 3
+./test_intergalactic_transmission.c:81:test_transmit_sequence_0x29_is_transmitted_as_0x2881:[41mFAIL[00m: Element 1 Expected 129 Was 3
+./test_intergalactic_transmission.c:94:test_transmit_sequence_0xc001c0de_is_transmitted_as_0xc000711be1:[41mFAIL[00m: Element 4 Expected 225 Was 29
+./test_intergalactic_transmission.c:106:test_transmit_sequence_six_byte_message:[41mFAIL[00m: Element 6 Expected 132 Was 66
+./test_intergalactic_transmission.c:322:test_transmit_sequence_seven_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:133:test_transmit_sequence_eight_byte_message:[41mFAIL[00m: Element 9 Expected 129 Was 3
+./test_intergalactic_transmission.c:149:test_transmit_sequence_twenty_byte_message:[41mFAIL[00m: Element 22 Expected 132 Was 66
+./test_intergalactic_transmission.c:325:test_decode_message_empty_message:[42mPASS[00m
+./test_intergalactic_transmission.c:326:test_decode_message_zero_message:[42mPASS[00m
+./test_intergalactic_transmission.c:327:test_decode_message_0x0300_is_decoded_to_0x02:[42mPASS[00m
+./test_intergalactic_transmission.c:328:test_decode_message_0x0581_is_decoded_to_0x05:[42mPASS[00m
+./test_intergalactic_transmission.c:329:test_decode_message_0x2881_is_decoded_to_0x29:[42mPASS[00m
+./test_intergalactic_transmission.c:330:test_decode_message_first_byte_has_wrong_parity:[42mPASS[00m
+./test_intergalactic_transmission.c:331:test_decode_message_second_byte_has_wrong_parity:[42mPASS[00m
+./test_intergalactic_transmission.c:332:test_decode_message_0xcf4b00_is_decoded_to_0xce94:[42mPASS[00m
+./test_intergalactic_transmission.c:333:test_decode_message_0xe2566500_is_decoded_to_0xe2ad90:[42mPASS[00m
+./test_intergalactic_transmission.c:334:test_decode_message_six_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:335:test_decode_message_seven_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:336:test_decode_message_last_byte_has_wrong_parity:[42mPASS[00m
+./test_intergalactic_transmission.c:337:test_decode_message_eight_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:338:test_decode_message_twenty_byte_message:[42mPASS[00m
+./test_intergalactic_transmission.c:339:test_decode_message_wrong_parity_on_16th_byte:[42mPASS[00m
+
+-----------------------
+26 Tests 6 Failures 0 Ignored 
+[41mFAIL[00m
+
+make: *** [test] Error 6
+
+ERRORS:
+None
