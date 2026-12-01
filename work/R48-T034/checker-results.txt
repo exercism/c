@@ -1,0 +1,62 @@
+Total canonical cases: 43
+Included: 43, Excluded: 0
+Executed cases: 43
+Canonical metadata check: verified (43 canonical cases)
+Before/after behavioral parity: verified identical (43 Unity statuses; exp_real=16 0.333333343 1)
+Learner stub unsolved: yes
+make clean exit code: 0
+make test exit code: 0
+
+TEST OUTPUT:
+Compiling tests.out
+./test_rational_numbers.c:449:test_add_two_positive_rational_numbers:[42mPASS[00m
+./test_rational_numbers.c:450:test_add_positive_and_negative_rational_numbers:[42mPASS[00m
+./test_rational_numbers.c:451:test_add_two_negative_rational_numbers:[42mPASS[00m
+./test_rational_numbers.c:452:test_add_rational_number_to_additive_inverse:[42mPASS[00m
+./test_rational_numbers.c:453:test_subtract_two_positive_rational_numbers:[42mPASS[00m
+./test_rational_numbers.c:454:test_subtract_positive_and_negative_rational_numbers:[42mPASS[00m
+./test_rational_numbers.c:455:test_subtract_two_negative_rational_numbers:[42mPASS[00m
+./test_rational_numbers.c:456:test_subtract_rational_number_from_itself:[42mPASS[00m
+./test_rational_numbers.c:457:test_multiply_two_positive_rational_numbers:[42mPASS[00m
+./test_rational_numbers.c:458:test_multiply_positive_and_negative_rational_numbers:[42mPASS[00m
+./test_rational_numbers.c:459:test_multiply_two_negative_rational_numbers:[42mPASS[00m
+./test_rational_numbers.c:460:test_multiply_rational_number_by_reciprocal:[42mPASS[00m
+./test_rational_numbers.c:461:test_multiply_rational_number_by_one:[42mPASS[00m
+./test_rational_numbers.c:462:test_multiply_rational_number_by_zero:[42mPASS[00m
+./test_rational_numbers.c:463:test_divide_two_positive_rational_numbers:[42mPASS[00m
+./test_rational_numbers.c:464:test_divide_positive_and_negative_rational_numbers:[42mPASS[00m
+./test_rational_numbers.c:465:test_divide_two_negative_rational_numbers:[42mPASS[00m
+./test_rational_numbers.c:466:test_divide_rational_number_by_one:[42mPASS[00m
+./test_rational_numbers.c:467:test_absolute_value_of_positive_rational_number:[42mPASS[00m
+./test_rational_numbers.c:469:test_absolute_value_of_positive_rational_with_negative_numerator_and_denominator:[42mPASS[00m
+./test_rational_numbers.c:470:test_absolute_value_of_negative_rational_number:[42mPASS[00m
+./test_rational_numbers.c:472:test_absolute_value_of_negative_rational_number_with_negative_denominator:[42mPASS[00m
+./test_rational_numbers.c:473:test_absolute_value_of_zero:[42mPASS[00m
+./test_rational_numbers.c:474:test_absolute_value_of_rational_number_reduced_to_lowest_terms:[42mPASS[00m
+./test_rational_numbers.c:475:test_raise_positive_rational_number_to_positive_integer_power:[42mPASS[00m
+./test_rational_numbers.c:476:test_raise_negative_rational_number_to_positive_integer_power:[42mPASS[00m
+./test_rational_numbers.c:477:test_raise_positive_rational_number_to_negative_integer_power:[42mPASS[00m
+./test_rational_numbers.c:478:test_raise_negative_rational_number_to_even_negative_integer_power:[42mPASS[00m
+./test_rational_numbers.c:479:test_raise_negative_rational_number_to_odd_negative_integer_power:[42mPASS[00m
+./test_rational_numbers.c:480:test_raise_zero_to_integer_power:[42mPASS[00m
+./test_rational_numbers.c:481:test_raise_one_to_integer_power:[42mPASS[00m
+./test_rational_numbers.c:482:test_raise_positive_rational_number_to_power_of_zero:[42mPASS[00m
+./test_rational_numbers.c:483:test_raise_negative_rational_number_to_power_of_zero:[42mPASS[00m
+./test_rational_numbers.c:484:test_raise_real_number_to_positive_rational_number:[42mPASS[00m
+./test_rational_numbers.c:485:test_raise_real_number_to_negative_rational_number:[42mPASS[00m
+./test_rational_numbers.c:486:test_raise_real_number_to_zero_rational_number:[42mPASS[00m
+./test_rational_numbers.c:487:test_reduce_positive_rational_number_to_lowest_terms:[42mPASS[00m
+./test_rational_numbers.c:488:test_reduce_places_minus_sign_on_numerator:[42mPASS[00m
+./test_rational_numbers.c:489:test_reduce_negative_rational_number_to_lowest_terms:[42mPASS[00m
+./test_rational_numbers.c:491:test_reduce_rational_number_with_negative_denominator_to_lowest_terms:[42mPASS[00m
+./test_rational_numbers.c:492:test_reduce_zero_to_lowest_terms:[42mPASS[00m
+./test_rational_numbers.c:493:test_reduce_integer_to_lowest_terms:[42mPASS[00m
+./test_rational_numbers.c:494:test_reduce_one_to_lowest_terms:[42mPASS[00m
+
+-----------------------
+43 Tests 0 Failures 0 Ignored 
+[42mOK[00m
+
+
+ERRORS:
+None

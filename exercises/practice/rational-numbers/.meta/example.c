@@ -2,9 +2,16 @@
 #include <stdlib.h>
 #include <math.h>
 
-static float nth_root(float x, float n)
+/*
+ * Computes the root_degree-th root of a non-negative radicand.
+ * exp_real() normalizes the exponent with reduce(r), guaranteeing the invariant
+ * root_degree > 0 (so 1.0 / root_degree cannot divide by zero), and derives
+ * radicand from a uint16_t base so radicand >= 0.
+ */
+static float nth_root(float radicand, int16_t root_degree)
 {
-   return pow(x, 1. / n);
+   double reciprocal_degree = 1.0 / root_degree;
+   return pow(radicand, reciprocal_degree);
 }
 
 static int16_t greatest_common_divisor(int n, int m)
