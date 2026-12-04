@@ -1,7 +1,6 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
-
 #include "test-framework/unity.h"
 #include "clock.h"
 
@@ -50,6 +49,7 @@ static void test_compare(bool expected, int a_hour, int a_minute, int b_hour,
 }
 
 // the tests
+
 static void test_on_the_hour(void)
 {
    int hour = 8, minute = 0;

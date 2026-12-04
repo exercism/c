@@ -1,15 +1,7 @@
-#include "test-framework/unity.h"
-#include "reverse_string.h"
 #include <stdlib.h>
 #include <string.h>
-
-void setUp(void)
-{
-}
-
-void tearDown(void)
-{
-}
+#include "test-framework/unity.h"
+#include "reverse_string.h"
 
 static void test_reverse(char *phrase, char *expected)
 {
@@ -18,6 +10,14 @@ static void test_reverse(char *phrase, char *expected)
    TEST_ASSERT_EQUAL_STRING(expected, actual);
 
    free(actual);
+}
+
+void setUp(void)
+{
+}
+
+void tearDown(void)
+{
 }
 
 static void test_an_empty_string(void)
