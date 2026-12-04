@@ -1,6 +1,6 @@
+#include <stdint.h>
 #include "test-framework/unity.h"
 #include "prime_factors.h"
-#include <stdint.h>
 
 static uint64_t buf[MAXFACTORS] = { 0 };
 

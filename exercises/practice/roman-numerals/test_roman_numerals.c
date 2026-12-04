@@ -1,6 +1,6 @@
+#include <stdlib.h>
 #include "test-framework/unity.h"
 #include "roman_numerals.h"
-#include <stdlib.h>
 
 static char *result = NULL;
 

@@ -1,7 +1,7 @@
-#include "test-framework/unity.h"
-#include "reverse_string.h"
 #include <stdlib.h>
 #include <string.h>
+#include "test-framework/unity.h"
+#include "reverse_string.h"
 
 void setUp(void)
 {

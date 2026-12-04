@@ -1,17 +1,34 @@
-#include <stdbool.h>
-#include <stdlib.h>
-#include <string.h>
+{%- import "generator_macros.j2" as m with context -%}
 
-#include "test-framework/unity.h"
-#include "{{ header }}"
+{%- macro render_case(case) -%}
+{%- if case.property == "create" -%}
+   int hour = {{ case.input.hour }}, minute = {{ case.input.minute }};
+   clock_t expected = { {{ case.expected | quote }} };
 
-void setUp(void)
-{
-}
+   test_create(expected, hour, minute);
+{%- elif case.property == "add" -%}
+   int hour = {{ case.input.hour }}, minute = {{ case.input.minute }}, minute_add = {{ case.input.value }};
+   clock_t expected = { {{ case.expected | quote }} };
 
-void tearDown(void)
-{
-}
+   test_add(expected, hour, minute, minute_add);
+{%- elif case.property == "subtract" -%}
+   int hour = {{ case.input.hour }}, minute = {{ case.input.minute }}, minute_subtract = {{ case.input.value }};
+   clock_t expected = { {{ case.expected | quote }} };
+
+   test_subtract(expected, hour, minute, minute_subtract);
+{%- elif case.property == "equal" -%}
+   int a_hour = {{ case.input.clock1.hour }}, a_minute = {{ case.input.clock1.minute }};
+   int b_hour = {{ case.input.clock2.hour }}, b_minute = {{ case.input.clock2.minute }};
+   bool expected = {{ case.expected | quote }};
+
+   test_compare(expected, a_hour, a_minute, b_hour, b_minute);
+{%- else %}
+   IMPLEMENTATION MISSING: {{ case.property }}
+{%- endif %}
+{%- endmacro -%}
+
+{{ m.includes(["stdbool", "stdlib", "string"]) }}
+{{ m.fixtures() }}
 
 // test helper functions that test expected results
 static void test_create(clock_t expected, int hour, int minute)
@@ -50,48 +67,4 @@ static void test_compare(bool expected, int a_hour, int a_minute, int b_hour,
 }
 
 // the tests
-{%- for case in cases %}
-static void {{ case.test_function }}(void)
-{
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
-{%- if case.property == "create" %}
-   int hour = {{ case.input.hour }}, minute = {{ case.input.minute }};
-   clock_t expected = { {{ case.expected | quote }} };
-
-   test_create(expected, hour, minute);
-{%- elif case.property == "add" %}
-   int hour = {{ case.input.hour }}, minute = {{ case.input.minute }}, minute_add = {{ case.input.value }};
-   clock_t expected = { {{ case.expected | quote }} };
-
-   test_add(expected, hour, minute, minute_add);
-{%- elif case.property == "subtract" %}
-   int hour = {{ case.input.hour }}, minute = {{ case.input.minute }}, minute_subtract = {{ case.input.value }};
-   clock_t expected = { {{ case.expected | quote }} };
-
-   test_subtract(expected, hour, minute, minute_subtract);
-{%- elif case.property == "equal" %}
-   int a_hour = {{ case.input.clock1.hour }}, a_minute = {{ case.input.clock1.minute }};
-   int b_hour = {{ case.input.clock2.hour }}, b_minute = {{ case.input.clock2.minute }};
-   bool expected = {{ case.expected | quote }};
-
-   test_compare(expected, a_hour, a_minute, b_hour, b_minute);
-{%- else %}
-   IMPLEMENTATION MISSING: {{ case.property }}
-{%- endif %}
-}
-{% endfor %}
-
-int main(void)
-{
-   UNITY_BEGIN();
-
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
-
-   return UNITY_END();
-}
+{{ m.render_suite(render_case) }}

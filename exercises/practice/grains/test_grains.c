@@ -71,6 +71,7 @@ static void test_square_greater_than_64_is_invalid(void)
 static void test_returns_the_total_number_of_grains_on_the_board(void)
 {
    TEST_IGNORE();
+
    TEST_ASSERT_EQUAL_UINT64(18446744073709551615ull, total());
 }
 

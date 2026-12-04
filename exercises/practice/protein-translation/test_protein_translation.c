@@ -1,6 +1,6 @@
+#include <stdint.h>
 #include "test-framework/unity.h"
 #include "protein_translation.h"
-#include <stdint.h>
 
 void setUp(void)
 {

@@ -1,9 +1,8 @@
-#include "test-framework/unity.h"
 #include <stddef.h>
 #include <stdint.h>
-#include "all_your_base.h"
-
 #include <stdio.h>
+#include "test-framework/unity.h"
+#include "all_your_base.h"
 
 #define LENGTH(A) (sizeof(A) / sizeof(A[0]))
 
@@ -41,7 +40,6 @@ static void check_rebase(int16_t input_base, int8_t input_digits[],
 
 static void test_single_bit_one_to_decimal(void)
 {
-   TEST_IGNORE();   // delete this line to run test
    int8_t input[] = { 1 };
    int8_t expected[] = { 1 };
    check_rebase(2, input, LENGTH(input), 10, expected, LENGTH(expected));
@@ -49,7 +47,7 @@ static void test_single_bit_one_to_decimal(void)
 
 static void test_binary_to_single_decimal(void)
 {
-   TEST_IGNORE();
+   TEST_IGNORE();   // delete this line to run test
    int8_t input[] = { 1, 0, 1 };
    int8_t expected[] = { 5 };
    check_rebase(2, input, LENGTH(input), 10, expected, LENGTH(expected));

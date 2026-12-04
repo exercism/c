@@ -31,6 +31,7 @@ static void test_solution(slices_t *expected_solution,
 }
 
 // Test cases
+
 static void test_slices_of_one_from_one(void)
 {
    char *substrings[] = { "1" };

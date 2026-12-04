@@ -1,19 +1,16 @@
-#include "test-framework/unity.h"
-#include "{{ header }}"
-#include <stdlib.h>
+{%- import "generator_macros.j2" as m with context -%}
 
-static char *result = NULL;
-
-void setUp(void)
-{
-}
-
-void tearDown(void)
-{
+{%- macro teardown(case) -%}
    if (result)
       free(result);
    result = NULL;
-}
+{%- endmacro -%}
+
+{{ m.includes(["stdlib"]) }}
+
+static char *result = NULL;
+
+{{ m.fixtures(None, teardown) }}
 
 static void check_conversion(int number, char *expected)
 {
@@ -25,11 +22,7 @@ static void check_conversion(int number, char *expected)
 
 static void test_{{ case.description | replace(" ", "_") }}(void)
 {
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
+{{- m.maybe_ignore(loop.index) }}
    check_conversion({{ case.given }}, {{ case.expected | quote }});
 }
 {%- endfor %}
