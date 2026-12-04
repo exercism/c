@@ -1,57 +1,33 @@
-#include "test-framework/unity.h"
-#include "{{ header }}"
+{%- import "generator_macros.j2" as m with context -%}
 
-void setUp(void)
-{
-}
-
-void tearDown(void)
-{
-}
-{% for case in cases %}
-
-static void {{ case.test_function }}(void)
-{
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
-{%- if case.input.listOne %}
+{%- macro render_case(case) -%}
+ {%- if case.input.listOne -%}
    int list_to_compare[] = {{ case.input.listOne | quote }};
-{%- endif %}
-{%- if case.input.listTwo %}
+ {% endif %}
+ {%- if case.input.listTwo -%}
    int base_list[] = {{ case.input.listTwo | quote }};
-{%- endif %}
-{%- if case.input.listOne or case.input.listTwo %}
-{% endif %}
+ {% endif %}
+ {%- if case.input.listOne or case.input.listTwo %}
+ {% endif -%}
    TEST_ASSERT_EQUAL(
       {{ case.expected | upper }},
       check_lists(
-{%- if case.input.listOne %}
+ {%- if case.input.listOne %}
          list_to_compare,
-{%- else %}
+ {%- else %}
          NULL,
-{%- endif %}
-{%- if case.input.listTwo %}
+ {%- endif %}
+ {%- if case.input.listTwo %}
          base_list,
-{%- else %}
+ {%- else %}
          NULL,
-{%- endif %}
+ {%- endif %}
          {{ case.input.listOne | length }},
          {{ case.input.listTwo | length }}
       )
    );
-}
-{%- endfor %}
+{%- endmacro -%}
 
-int main(void)
-{
-   UNITY_BEGIN();
-
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
-
-   return UNITY_END();
-}
+{{ m.includes() }}
+{{ m.fixtures() }}
+{{ m.render_suite(render_case) }}
