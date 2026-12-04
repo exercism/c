@@ -1,3 +1,5 @@
+{%- import "generator_macros.j2" as m with context -%}
+
 {% macro construct_date(datestring) %}
    {%- set datestring = datestring + "T00:00:00" -%}
    {%- set yyyy = datestring.split("T")[0].split("-")[0] -%}
@@ -9,8 +11,14 @@
    construct_date({{ yyyy }}, {{ month | int }}, {{ day| int }}, {{ hour | int }}, {{ min | int }}, {{ sec | int }})
 {%- endmacro %}
 
-#include "test-framework/unity.h"
-#include "{{ header }}"
+{%- macro render_case(case) -%}
+   time_t before = {{ construct_date(case.given) }};
+   char after[BUFFER_SIZE] = { 0 };
+   gigasecond(before, after, BUFFER_SIZE);
+   TEST_ASSERT_EQUAL_STRING({{ case.expected | replace("T", " ") | quote }}, after);
+{%- endmacro -%}
+
+{{ m.includes() }}
 
 #define BUFFER_SIZE sizeof("YYYY-mm-dd HH:MM:SS")
 
@@ -52,37 +60,5 @@ static time_t construct_date(int year, int month, int day, int hour, int min,
    return result;
 }
 
-void setUp(void)
-{
-}
-
-void tearDown(void)
-{
-}
-
-{%- for case in cases %}
-
-static void {{ case.test_function }}(void)
-{
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
-   time_t before = {{ construct_date(case.given) }};
-   char after[BUFFER_SIZE] = { 0 };
-   gigasecond(before, after, BUFFER_SIZE);
-   TEST_ASSERT_EQUAL_STRING({{ case.expected | replace("T", " ") | quote }}, after);
-}
-{%- endfor %}
-
-int main(void)
-{
-   UNITY_BEGIN();
-
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
-
-   return UNITY_END();
-}
+{{ m.fixtures() }}
+{{ m.render_suite(render_case) }}
