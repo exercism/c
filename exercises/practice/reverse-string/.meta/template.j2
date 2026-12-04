@@ -5,6 +5,7 @@
 {%- endmacro -%}
 
 {{ m.includes(["stdlib", "string"]) }}
+{{ m.fixtures() }}
 
 static void test_reverse(char *phrase, char *expected)
 {
@@ -15,5 +16,4 @@ static void test_reverse(char *phrase, char *expected)
    free(actual);
 }
 
-{{ m.fixtures() }}
 {{ m.render_suite(render_case) }}
