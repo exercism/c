@@ -1,6 +1,6 @@
+#include <stdbool.h>
 #include "test-framework/unity.h"
 #include "matching_brackets.h"
-#include <stdbool.h>
 
 void setUp(void)
 {

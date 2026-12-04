@@ -1,5 +1,5 @@
-#include "test-framework/unity.h"
 #include <stdlib.h>
+#include "test-framework/unity.h"
 #include "rail_fence_cipher.h"
 
 void setUp(void)

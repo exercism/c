@@ -1,6 +1,6 @@
+#include <stdlib.h>
 #include "test-framework/unity.h"
 #include "etl.h"
-#include <stdlib.h>
 
 void setUp(void)
 {

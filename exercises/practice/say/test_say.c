@@ -1,6 +1,6 @@
+#include <stdlib.h>
 #include "test-framework/unity.h"
 #include "say.h"
-#include <stdlib.h>
 
 static char *ans = NULL;
 

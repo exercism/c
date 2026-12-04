@@ -1,14 +1,31 @@
-#include "test-framework/unity.h"
-#include "{{ header }}"
-#include <stdlib.h>
+{%- import "generator_macros.j2" as m with context -%}
 
-void setUp(void)
-{
-}
+{%- macro render_case(case) -%}
+   legacy_map input[] = { 
+ {%- for key, val in case.given.items() %}
+   { {{ key }}, {{ val | join("") | quote }} }{% if not loop.last%},{% endif %}
+ {%- endfor %}
+   };
+   int input_len = {{ case.given | length }};
 
-void tearDown(void)
-{
-}
+   new_map expected_map[] = {
+ {%- for key, val in case.expected.items() %}
+   { '{{ key }}', {{ val }} }{% if not loop.last%},{% endif %}
+ {%- endfor %}
+   };
+   int expected_length = {{ case.expected | length }};
+
+   new_map *output = NULL;
+   int actual_length = convert(input, input_len, &output);
+
+   TEST_ASSERT_EQUAL_INT(expected_length, actual_length);
+   TEST_ASSERT_EQUAL_INT(0, compare_map(expected_map, output, actual_length));
+
+   free(output);
+{%- endmacro -%}
+
+{{ m.includes(["stdlib"]) }}
+{{ m.fixtures() }}
 
 static int compare_map(new_map *a, new_map *b, int len)
 {
@@ -22,46 +39,4 @@ static int compare_map(new_map *a, new_map *b, int len)
    return !(len == -1);
 }
 
-{% for case in cases %}
-
-static void {{ case.test_function }}(void)
-{
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
-   legacy_map input[] = { 
-{%- for key, val in case.given.items() %}
-   { {{ key }}, {{ val | join("") | quote }} }{% if not loop.last%},{% endif %}
-{%- endfor %}
-   };
-   int input_len = {{ case.given | length }};
-
-   new_map expected_map[] = {
-{%- for key, val in case.expected.items() %}
-   { '{{ key }}', {{ val }} }{% if not loop.last%},{% endif %}
-{%- endfor %}
-   };
-   int expected_length = {{ case.expected | length }};
-
-   new_map *output = NULL;
-   int actual_length = convert(input, input_len, &output);
-
-   TEST_ASSERT_EQUAL_INT(expected_length, actual_length);
-   TEST_ASSERT_EQUAL_INT(0, compare_map(expected_map, output, actual_length));
-
-   free(output);
-}
-{%- endfor %}
-
-int main(void)
-{
-   UNITY_BEGIN();
-
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
-
-   return UNITY_END();
-}
+{{ m.render_suite(render_case) }}

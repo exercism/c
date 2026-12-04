@@ -1,7 +1,7 @@
-#include "test-framework/unity.h"
-#include "atbash_cipher.h"
 #include <stdlib.h>
 #include <string.h>
+#include "test-framework/unity.h"
+#include "atbash_cipher.h"
 
 void setUp(void)
 {

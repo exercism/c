@@ -1,6 +1,6 @@
+#include <stddef.h>
 #include "test-framework/unity.h"
 #include "two_fer.h"
-#include <stddef.h>
 
 #define BUFFER_SIZE (100)
 
