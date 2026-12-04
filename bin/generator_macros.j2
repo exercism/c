@@ -1,0 +1,51 @@
+{%- macro includes(extra=[]) -%}
+{%- for lib in extra %}
+#include <{{ lib }}.h>
+{%- endfor %}
+#include "test-framework/unity.h"
+#include "{{ header }}"
+{% endmacro -%}
+
+
+{%- macro fixtures(setup=None, teardown=None) -%}
+void setUp(void)
+{
+{%- if setup %}
+{{ setup() }}
+{%- endif %}
+}
+
+void tearDown(void)
+{
+{%- if teardown %}
+{{ teardown() }}
+{%- endif %}
+}
+{%- endmacro -%}
+
+
+{%- macro render_suite(render_case) -%}
+{% for case in cases %}
+
+static void {{ case.test_function }}(void)
+{
+{%- if loop.index == 2 %}
+   TEST_IGNORE();   // delete this line to run test
+{%- elif not loop.first %}
+   TEST_IGNORE();
+{%- endif %}
+{{ render_case(case) }}
+}
+{%- endfor %}
+
+int main(void)
+{
+   UNITY_BEGIN();
+
+{% for case in cases %}
+   RUN_TEST({{ case.test_function }});
+{%- endfor %}
+
+   return UNITY_END();
+}
+{%- endmacro -%}

@@ -1,22 +1,39 @@
-#include <stdlib.h>
-#include <string.h>
+{%- import "generator_macros.j2" as m with context -%}
 
-#include "test-framework/unity.h"
-#include "{{ header }}"
+{%- macro teardown() -%}
+   free(candidates.candidate);
+   candidates.candidate = NULL;
+{%- endmacro -%}
+
+
+{%- macro render_case(case) -%}
+   char inputs[][MAX_STR_LEN] = {{ case.input.candidates | quote }};
+
+   char subject[] = { {{ case.input.subject | quote }} };
+
+   candidates = build_candidates(*inputs, sizeof(inputs) / MAX_STR_LEN);
+   enum anagram_status expected[] = {
+       {% for candidate in case.input.candidates%}
+       {%- if candidate in case.expected -%}
+       IS_ANAGRAM
+       {%- else -%}
+       NOT_ANAGRAM
+       {%- endif -%}
+       {% if not loop.last %}, {% endif %}{% endfor %}
+       };
+
+   {{ case.property_function }}(subject, &candidates);
+   assert_correct_anagrams(&candidates, expected);
+{%- endmacro -%}
+
+
+{{ m.includes(["stdlib", "string"]) }}
 
 #define MAX_STR_LEN 20
 
 struct candidates candidates;
 
-void setUp(void)
-{
-}
-
-void tearDown(void)
-{
-   free(candidates.candidate);
-   candidates.candidate = NULL;
-}
+{{ m.fixtures(None, teardown) }}
 
 static struct candidates build_candidates(char *inputs, size_t count)
 {
@@ -38,42 +55,4 @@ static void assert_correct_anagrams(struct candidates *candidates,
       TEST_ASSERT_EQUAL(expected[i], candidates->candidate[i].is_anagram);
    }
 }
-{% for case in cases %}
-
-static void {{ case.test_function }}(void)
-{
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
-   char inputs[][MAX_STR_LEN] = {{ case.input.candidates | quote }};
-
-   char subject[] = { {{ case.input.subject | quote }} };
-
-   candidates = build_candidates(*inputs, sizeof(inputs) / MAX_STR_LEN);
-   enum anagram_status expected[] = {
-       {% for candidate in case.input.candidates%}
-       {%- if candidate in case.expected -%}
-       IS_ANAGRAM
-       {%- else -%}
-       NOT_ANAGRAM
-       {%- endif -%}
-       {% if not loop.last %}, {% endif %}{% endfor %}
-       };
-
-   {{ case.property_function }}(subject, &candidates);
-   assert_correct_anagrams(&candidates, expected);
-}
-{%- endfor %}
-
-int main(void)
-{
-   UNITY_BEGIN();
-
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
-
-   return UNITY_END();
-}
+{{ m.render_suite(render_case) }}
