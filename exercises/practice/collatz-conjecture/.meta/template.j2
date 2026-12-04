@@ -1,37 +1,14 @@
-#include "test-framework/unity.h"
-#include "{{ header }}"
+{%- import "generator_macros.j2" as m with context -%}
 
-void setUp(void)
-{
-}
-
-void tearDown(void)
-{
-}
-{% for case in cases %}
-
-static void {{ case.test_function }}(void)
-{
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
-{%- if not case.expect_error %}
+{%- macro render_case(case) -%}
+ {%- if not case.expect_error -%}
    TEST_ASSERT_EQUAL({{ case.expected }}, steps({{ case.given }}));
-{%- else %}
+ {%- else -%}
    TEST_ASSERT_EQUAL(ERROR_VALUE, steps({{ case.given }}));
-{%- endif %}
-}
-{%- endfor %}
+ {%- endif %}
+{%- endmacro -%}
 
-int main(void)
-{
-   UNITY_BEGIN();
+{{ m.includes() }}
+{{ m.fixtures() }}
 
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
-
-   return UNITY_END();
-}
+{{ m.render_suite(render_case) }}
