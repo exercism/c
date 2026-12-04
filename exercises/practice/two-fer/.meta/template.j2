@@ -1,39 +1,15 @@
-#include "test-framework/unity.h"
-#include "{{ header }}"
-#include <stddef.h>
+{%- import "generator_macros.j2" as m with context -%}
 
-#define BUFFER_SIZE (100)
-
-void setUp(void)
-{
-}
-
-void tearDown(void)
-{
-}
-{% for case in cases %}
-
-static void {{ case.test_function }}(void)
-{
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
+{%- macro render_case(case) -%}
    char response[BUFFER_SIZE];
    const char *expected = {{ case.expected | quote }};
    two_fer(response, {{ case.given | quote }});
    TEST_ASSERT_EQUAL_STRING(expected, response);
-}
-{%- endfor %}
+{%- endmacro -%}
 
-int main(void)
-{
-   UNITY_BEGIN();
+{{ m.includes(["stddef"]) }}
 
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
+#define BUFFER_SIZE (100)
 
-   return UNITY_END();
-}
+{{ m.fixtures() }}
+{{ m.render_suite(render_case) }}

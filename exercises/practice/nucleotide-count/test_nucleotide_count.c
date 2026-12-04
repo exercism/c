@@ -1,7 +1,7 @@
-#include "test-framework/unity.h"
-#include "nucleotide_count.h"
 #include <stdlib.h>
 #include <string.h>
+#include "test-framework/unity.h"
+#include "nucleotide_count.h"
 
 void setUp(void)
 {

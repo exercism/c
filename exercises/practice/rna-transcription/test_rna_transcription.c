@@ -1,6 +1,6 @@
+#include <stdlib.h>
 #include "test-framework/unity.h"
 #include "rna_transcription.h"
-#include <stdlib.h>
 
 void setUp(void)
 {

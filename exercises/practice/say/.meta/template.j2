@@ -1,46 +1,24 @@
-#include "test-framework/unity.h"
-#include "{{ header }}"
-#include <stdlib.h>
+{%- import "generator_macros.j2" as m with context -%}
 
-static char *ans = NULL;
+{%- macro render_case(case) -%}
+   int res = say({{ case.given }}, &ans);
+ {%- if not case.expect_error %}
+   TEST_ASSERT_EQUAL_INT(0, res);
+   TEST_ASSERT_EQUAL_STRING({{ case.expected | quote }}, ans);
+ {%- else %}
+   TEST_ASSERT_EQUAL_INT(-1, res);
+ {% endif %}
+{%- endmacro -%}
 
-void setUp(void)
-{
-}
-
-void tearDown(void)
-{
+{%- macro teardown() -%}
    if (ans)
       free(ans);
    ans = NULL;
-}
+{%- endmacro -%}
 
-{% for case in cases %}
+{{ m.includes(["stdlib"]) }}
 
-static void {{ case.test_function }}(void)
-{
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
-   int res = say({{ case.given }}, &ans);
-{%- if not case.expect_error %}
-   TEST_ASSERT_EQUAL_INT(0, res);
-   TEST_ASSERT_EQUAL_STRING({{ case.expected | quote }}, ans);
-{%- else %}
-   TEST_ASSERT_EQUAL_INT(-1, res);
-{% endif %}
-}
-{%- endfor %}
+static char *ans = NULL;
 
-int main(void)
-{
-   UNITY_BEGIN();
-
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
-
-   return UNITY_END();
-}
+{{ m.fixtures(None, teardown) }}
+{{ m.render_suite(render_case) }}

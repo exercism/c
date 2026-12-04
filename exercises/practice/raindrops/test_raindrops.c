@@ -1,6 +1,6 @@
+#include <stdlib.h>
 #include "test-framework/unity.h"
 #include "raindrops.h"
-#include <stdlib.h>
 
 #define BUFFER_LENGTH 16
 

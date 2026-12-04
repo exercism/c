@@ -1,14 +1,11 @@
-#include "test-framework/unity.h"
-#include "{{ header }}"
-#include <stdlib.h>
+{%- import "generator_macros.j2" as m with context -%}
 
-void setUp(void)
-{
-}
+{%- macro render_case(case) -%}
+   test_rotate({{ case.expected | quote }}, {{ case.input.text | quote }}, {{ case.input.shiftKey }});
+{%- endmacro -%}
 
-void tearDown(void)
-{
-}
+{{ m.includes(["stdlib"]) }}
+{{ m.fixtures() }}
 
 static void test_rotate(const char *expected, const char *text, int shift_key)
 {
@@ -19,26 +16,4 @@ static void test_rotate(const char *expected, const char *text, int shift_key)
    free(rotated);
 }
 
-{%- for case in cases %}
-
-static void {{ case.test_function }}(void)
-{
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
-   test_rotate({{ case.expected | quote }}, {{ case.input.text | quote }}, {{ case.input.shiftKey }});
-}
-{%- endfor %}
-
-int main(void)
-{
-   UNITY_BEGIN();
-
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
-
-   return UNITY_END();
-}
+{{ m.render_suite(render_case) }}

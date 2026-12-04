@@ -1,15 +1,18 @@
-#include "test-framework/unity.h"
-#include "{{ header }}"
-#include <stdlib.h>
-#include <string.h>
+{%- import "generator_macros.j2" as m with context -%}
 
-void setUp(void)
-{
-}
+{%- macro render_case(case) -%}
+   const char *dna_strand = {{ case.given | quote }};
+ {%- if not case.expect_error %}
+   const char *expected = {{ case.expected | quote }};
+ {%- else %}
+   const char *expected = "";
+ {%- endif %}
 
-void tearDown(void)
-{
-}
+   test_strand_count(dna_strand, expected);
+{%- endmacro -%}
+
+{{ m.includes(["stdlib", "string"]) }}
+{{ m.fixtures() }}
 
 static void test_strand_count(const char *dna_strand, const char *expected)
 {
@@ -19,33 +22,4 @@ static void test_strand_count(const char *dna_strand, const char *expected)
    free(actual_count);
 }
 
-{% for case in cases %}
-
-static void {{ case.test_function }}(void)
-{
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
-   const char *dna_strand = {{ case.given | quote }};
-{%- if not case.expect_error %}
-   const char *expected = {{ case.expected | quote }};
-{%- else %}
-   const char *expected = "";
-{%- endif %}
-
-   test_strand_count(dna_strand, expected);
-}
-{%- endfor %}
-
-int main(void)
-{
-   UNITY_BEGIN();
-
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
-
-   return UNITY_END();
-}
+{{ m.render_suite(render_case) }}
