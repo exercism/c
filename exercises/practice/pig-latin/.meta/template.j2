@@ -1,18 +1,20 @@
-#include "test-framework/unity.h"
-#include "{{ header }}"
-#include <stdlib.h>
+{%- import "generator_macros.j2" as m with context -%}
 
-static char *res = NULL;
-void setUp(void)
-{
-}
-
-void tearDown(void)
-{
+{%- macro teardown() -%}
    if (res)
       free(res);
    res = NULL;
-}
+{%- endmacro -%}
+
+{%- macro render_case(case) -%}
+   check_translate({{ case.given | quote }}, {{ case.expected | quote }});
+{%- endmacro -%}
+
+{{ m.includes(["stdlib"]) }}
+
+static char *res = NULL;
+
+{{ m.fixtures(None, teardown) }}
 
 static void check_translate(const char *phrase, const char *expected)
 {
@@ -20,26 +22,4 @@ static void check_translate(const char *phrase, const char *expected)
    TEST_ASSERT_EQUAL_STRING(expected, res);
 }
 
-{% for case in cases %}
-
-static void {{ case.test_function }}(void)
-{
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
-   check_translate({{ case.given | quote }}, {{ case.expected | quote }});
-}
-{%- endfor %}
-
-int main(void)
-{
-   UNITY_BEGIN();
-
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
-
-   return UNITY_END();
-}
+{{ m.render_suite(render_case) }}

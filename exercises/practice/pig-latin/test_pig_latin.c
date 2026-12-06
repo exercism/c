@@ -1,8 +1,9 @@
+#include <stdlib.h>
 #include "test-framework/unity.h"
 #include "pig_latin.h"
-#include <stdlib.h>
 
 static char *res = NULL;
+
 void setUp(void)
 {
 }

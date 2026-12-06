@@ -1,19 +1,20 @@
-#include "test-framework/unity.h"
-#include <stddef.h>
-#include <stdint.h>
-#include "all_your_base.h"
+{%- import "generator_macros.j2" as m with context -%}
 
-#include <stdio.h>
+{%- macro render_case(case) -%}
+   int8_t input[] = {{ case.input.digits | quote }};
+{%- if not case.expect_error and case.input.digits %}
+   int8_t expected[] = {{ case.expected | quote }};
+{%- else %}
+   int8_t expected[] = { 0 };
+{%- endif %}
+   check_rebase({{ case.input.inputBase }}, input, {% if case.input.digits %}LENGTH(input){% else %}0{% endif %}, {{ case.input.outputBase }}, expected, {% if not case.expect_error and case.input.digits %}LENGTH(expected){% else %}0{% endif %});
+{%- endmacro -%}
+
+{{ m.includes(["stddef", "stdint", "stdio"]) }}
 
 #define LENGTH(A) (sizeof(A) / sizeof(A[0]))
 
-void setUp(void)
-{
-}
-
-void tearDown(void)
-{
-}
+{{ m.fixtures() }}
 
 static void copy_array(int8_t src[], int8_t dest[DIGITS_ARRAY_SIZE], size_t n)
 {
@@ -39,33 +40,4 @@ static void check_rebase(int16_t input_base, int8_t input_digits[],
       TEST_ASSERT_EQUAL_INT8_ARRAY(expected_digits, digits, expected_length);
 }
 
-{%- for case in cases %}
-
-static void {{ case.test_function }}(void)
-{
-{%- if loop.first %}
-   TEST_IGNORE();   // delete this line to run test
-{%- else %}
-   TEST_IGNORE();
-{%- endif %}
-   int8_t input[] = {{ case.input.digits | quote }};
-{%- if not case.expect_error and case.input.digits %}
-   int8_t expected[] = {{ case.expected | quote }};
-{%- else %}
-   int8_t expected[] = { 0 };
-{%- endif %}
-   check_rebase({{ case.input.inputBase }}, input, {% if case.input.digits %}LENGTH(input){% else %}0{% endif %}, {{ case.input.outputBase }}, expected, {% if not case.expect_error and case.input.digits %}LENGTH(expected){% else %}0{% endif %});
-}
-
-{%- endfor %}
-
-int main(void)
-{
-   UNITY_BEGIN();
-
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
-
-   return UNITY_END();
-}
+{{ m.render_suite(render_case) }}

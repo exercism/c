@@ -23,17 +23,20 @@ void tearDown(void)
 }
 {%- endmacro -%}
 
+{%- macro maybe_ignore(index) -%}
+{%- if index == 2 %}
+   TEST_IGNORE();   // delete this line to run test
+{%- elif index > 2 %}
+   TEST_IGNORE();
+{%- endif -%}
+{%- endmacro -%}
 
 {%- macro render_suite(render_case) -%}
 {% for case in cases %}
 
 static void {{ case.test_function }}(void)
 {
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
+{{- maybe_ignore(loop.index) }}
 {{ render_case(case) }}
 }
 {%- endfor %}

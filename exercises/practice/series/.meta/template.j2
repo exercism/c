@@ -1,14 +1,20 @@
-#include <stdlib.h>
-#include "test-framework/unity.h"
-#include "{{ header }}"
+{%- import "generator_macros.j2" as m with context -%}
 
-void setUp(void)
-{
-}
+{%- macro render_case(case) -%}
+ {%- if not case.expect_error -%}
+   char *substrings[] = {{ case.expected | quote }};
+   slices_t expected = { {{ case.expected | length }}, &substrings[0] };
+ {%- else -%}
+   char *substrings[] = { "" };
+   slices_t expected = { 0, &substrings[0] };
+ {%- endif %}
+   slices_t actual = slices({{ case.input.series | quote }}, {{ case.input.sliceLength }});
 
-void tearDown(void)
-{
-}
+   test_solution(&expected, &actual);
+{%- endmacro -%}
+
+{{ m.includes(["stdlib"]) }}
+{{ m.fixtures() }}
 
 // helper routines to validate test results
 static void test_solution(slices_t *expected_solution,
@@ -31,33 +37,4 @@ static void test_solution(slices_t *expected_solution,
 }
 
 // Test cases
-{%- for case in cases %}
-static void {{ case.test_function }}(void)
-{
-{%- if loop.index == 2 %}
-   TEST_IGNORE();   // delete this line to run test
-{%- elif not loop.first %}
-   TEST_IGNORE();
-{%- endif %}
-{%- if not case.expect_error %}
-   char *substrings[] = {{ case.expected | quote }};
-   slices_t expected = { {{ case.expected | length }}, &substrings[0] };
-{%- else %}
-   char *substrings[] = { "" };
-   slices_t expected = { 0, &substrings[0] };
-{%- endif %}
-   slices_t actual = slices({{ case.input.series | quote }}, {{ case.input.sliceLength }});
-
-   test_solution(&expected, &actual);
-}
-{% endfor %}
-int main(void)
-{
-   UNITY_BEGIN();
-
-{% for case in cases %}
-   RUN_TEST({{ case.test_function }});
-{%- endfor %}
-
-   return UNITY_END();
-}
+{{ m.render_suite(render_case) }}
