@@ -1,0 +1,35 @@
+{%- import "generator_macros.j2" as m with context -%}
+
+{%- macro render_case(case) -%}
+ {%- if not case.given -%}
+   const char **garden = NULL;
+   const size_t rows = 0;
+   char **actual = annotate(garden, rows);
+   TEST_ASSERT_NULL(actual);
+ {%- else -%}
+   const char *garden[] = {
+      // clang-format off
+      {%- for line in case.given %}
+      {{ line | quote }}
+      {%- if not loop.last %},{% endif %}
+      {%- endfor %}
+      // clang-format on
+   };
+   const char *expected[] = {
+      // clang-format off
+      {%- for line in case.expected %}
+      {{ line | quote }}
+      {%- if not loop.last %},{% endif %}
+      {%- endfor %}
+      // clang-format on
+   };
+   const size_t rows = {{ case.given | length }};
+   char **actual = annotate(garden, rows);
+   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
+   free_annotation(actual);
+ {%- endif %}
+{%- endmacro -%}
+
+{{ m.includes(["stdlib"]) }}
+{{ m.fixtures() }}
+{{ m.render_suite(render_case) }}
