@@ -1,0 +1,39 @@
+{%- import "generator_macros.j2" as m with context -%}
+
+{%- macro render_case(case) -%}
+   {%- if case.given -%}
+   int expected_matrix[{{ case.given }}][{{ case.given }}] = {
+      // clang-format off
+      {%- for line in case.expected %}
+      {{ line | quote }},
+      {%- endfor %}
+      // clang-format on
+   };
+
+   spiral_matrix_t *actual = spiral_matrix_create({{ case.given }});
+   assert_matrix_matches({{ case.given }}, expected_matrix, actual);
+   {%- else -%}
+   spiral_matrix_t *actual = spiral_matrix_create({{ case.given }});
+   TEST_ASSERT_EQUAL_UINT(0, actual->size);
+   TEST_ASSERT_NULL(actual->matrix);
+   {%- endif %}
+   spiral_matrix_destroy(actual);
+{%- endmacro -%}
+
+{{ m.includes(["stdbool", "stddef", "stdio"]) }}
+{{ m.fixtures() }}
+
+static void assert_matrix_matches(int expected_size,
+                                  int expected_matrix[][expected_size],
+                                  const spiral_matrix_t *actual)
+{
+   TEST_ASSERT_EQUAL_INT(expected_size, actual->size);
+
+   for (int i = 0; i < expected_size; i++) {
+      TEST_ASSERT_EQUAL_INT_ARRAY(expected_matrix[i], actual->matrix[i],
+                                  expected_size);
+   }
+}
+
+
+{{ m.render_suite(render_case) }}
