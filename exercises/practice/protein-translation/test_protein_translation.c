@@ -346,7 +346,7 @@ test_sequence_of_two_non_stop_codons_does_not_translate_to_a_stop_codon(void)
    assert_protein_match(expected, actual);
 }
 
-static void test_unknown_amino_acids_not_part_of_a_codon_can_t_translate(void)
+static void test_unknown_nucleotides_not_part_of_a_codon_can_t_translate(void)
 {
    TEST_IGNORE();
    protein_t expected = {
@@ -417,7 +417,7 @@ int main(void)
        test_translation_stops_if_stop_codon_in_middle_of_six_codon_sequence);
    RUN_TEST(
        test_sequence_of_two_non_stop_codons_does_not_translate_to_a_stop_codon);
-   RUN_TEST(test_unknown_amino_acids_not_part_of_a_codon_can_t_translate);
+   RUN_TEST(test_unknown_nucleotides_not_part_of_a_codon_can_t_translate);
    RUN_TEST(test_incomplete_rna_sequence_can_t_translate);
    RUN_TEST(
        test_incomplete_rna_sequence_can_translate_if_valid_until_a_stop_codon);
