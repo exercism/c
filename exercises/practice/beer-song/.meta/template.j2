@@ -1,0 +1,57 @@
+{%- import "generator_macros.j2" as m with context -%}
+
+{%- macro render_case(case) -%}
+   uint16_t expected_line_count = {{ case.expected | length }};
+   const char expected_song[][MAX_LINE_LENGTH] = {{ case.expected | quote }};
+
+   recite({{ case.input.startBottles }}, {{ case.input.takeDown }}, actual_song);
+
+   check_song(expected_line_count, expected_song, actual_song);
+{%- endmacro -%}
+
+{%- macro setup() -%}
+   actual_song = create_empty_song(MAX_LINE_COUNT);
+{%- endmacro -%}
+
+{%- macro teardown() -%}
+   delete_song(MAX_LINE_COUNT, actual_song);
+{%- endmacro -%}
+
+{{ m.includes(["stdint", "stdlib"]) }}
+
+#define MAX_LINE_LENGTH (1024)
+#define MAX_LINE_COUNT (299)
+
+char **actual_song;
+
+static char **create_empty_song(uint16_t expected_line_count);
+static void delete_song(uint16_t expected_line_count, char **actual_song);
+
+{{ m.fixtures(setup, teardown) }}
+
+static char **create_empty_song(uint16_t expected_line_count)
+{
+   char **actual_song = calloc(expected_line_count, sizeof(*actual_song));
+   for (size_t i = 0; i < expected_line_count; ++i)
+      actual_song[i] = calloc(MAX_LINE_LENGTH, sizeof(**actual_song));
+   return actual_song;
+}
+
+static void delete_song(uint16_t expected_line_count, char **actual_song)
+{
+   for (size_t i = 0; i < expected_line_count; ++i)
+      free(actual_song[i]);
+   free(actual_song);
+}
+
+static void check_song(uint16_t expected_line_count,
+                       const char expected_song[][MAX_LINE_LENGTH],
+                       char **actual)
+{
+   for (size_t i = 0; i < expected_line_count; ++i)
+      TEST_ASSERT_EQUAL_STRING(expected_song[i], actual[i]);
+   for (size_t i = expected_line_count; i < MAX_LINE_COUNT; ++i)
+      TEST_ASSERT_EQUAL_STRING("", actual_song[i]);
+}
+
+{{ m.render_suite(render_case) }}

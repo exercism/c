@@ -1,7 +1,7 @@
-#include "test-framework/unity.h"
-#include "beer_song.h"
 #include <stdint.h>
 #include <stdlib.h>
+#include "test-framework/unity.h"
+#include "beer_song.h"
 
 #define MAX_LINE_LENGTH (1024)
 #define MAX_LINE_COUNT (299)
