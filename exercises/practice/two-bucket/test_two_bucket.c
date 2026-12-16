@@ -38,7 +38,7 @@ static void
 test_measure_using_bucket_one_of_size_3_and_bucket_two_of_size_5_start_with_bucket_two(
     void)
 {
-   TEST_IGNORE();
+   TEST_IGNORE();   // delete this line to run test
    bucket_result_t expected = { .possible = true,
                                 .move_count = 8,
                                 .goal_bucket = BUCKET_ID_2,

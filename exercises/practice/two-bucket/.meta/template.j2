@@ -1,0 +1,34 @@
+
+{%- import "generator_macros.j2" as m with context -%}
+
+{%- macro render_case(case) -%}
+   {%- set bucket = {"one": 1, "two": 2} -%}
+   {%- if not case.expect_error -%}
+   bucket_result_t expected = { .possible = true,
+                                .move_count = {{ case.expected.moves }},
+                                .goal_bucket = BUCKET_ID_{{ bucket[case.expected.goalBucket] }},
+                                .other_bucket_liters = {{ case.expected.otherBucket }} };
+   {%- else -%}
+   bucket_result_t expected = { .possible = false };
+   {%- endif %}
+   bucket_result_t actual = measure({{ case.input.bucketOne }}, {{ case.input.bucketTwo }}, {{ case.input.goal }}, BUCKET_ID_{{ bucket[case.input.startBucket] }});
+   assert_results_match(expected, actual);
+{%- endmacro -%}
+
+{{ m.includes() }}
+{{ m.fixtures() }}
+
+static void assert_results_match(bucket_result_t expected,
+                                 bucket_result_t actual)
+{
+   TEST_ASSERT_EQUAL(expected.possible, actual.possible);
+
+   if (expected.possible) {
+      TEST_ASSERT_EQUAL(expected.move_count, actual.move_count);
+      TEST_ASSERT_EQUAL(expected.goal_bucket, actual.goal_bucket);
+      TEST_ASSERT_EQUAL(expected.other_bucket_liters,
+                        actual.other_bucket_liters);
+   }
+}
+
+{{ m.render_suite(render_case) }}
