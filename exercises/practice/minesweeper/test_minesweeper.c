@@ -1,8 +1,6 @@
+#include <stdlib.h>
 #include "test-framework/unity.h"
 #include "minesweeper.h"
-#include <stdlib.h>
-
-#define ARRAY_SIZE(arr) (sizeof(arr) / sizeof(arr[0]))
 
 void setUp(void)
 {
@@ -12,7 +10,7 @@ void tearDown(void)
 {
 }
 
-static void test_annotate_no_rows(void)
+static void test_no_rows(void)
 {
    const char **minefield = NULL;
    const size_t rows = 0;
@@ -20,18 +18,26 @@ static void test_annotate_no_rows(void)
    TEST_ASSERT_NULL(actual);
 }
 
-static void test_annotate_no_columns(void)
+static void test_no_columns(void)
 {
    TEST_IGNORE();   // delete this line to run test
-   const char *minefield[] = { "" };
-   const char *expected[] = { "" };
-   const size_t rows = ARRAY_SIZE(expected);
+   const char *minefield[] = {
+      // clang-format off
+      ""
+      // clang-format on
+   };
+   const char *expected[] = {
+      // clang-format off
+      ""
+      // clang-format on
+   };
+   const size_t rows = 1;
    char **actual = annotate(minefield, rows);
    TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
    free_annotation(actual);
 }
 
-static void test_annotate_no_mines(void)
+static void test_no_mines(void)
 {
    TEST_IGNORE();
    const char *minefield[] = {
@@ -48,13 +54,13 @@ static void test_annotate_no_mines(void)
       "   "
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
+   const size_t rows = 3;
    char **actual = annotate(minefield, rows);
    TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
    free_annotation(actual);
 }
 
-static void test_annotate_minefield_with_only_mines(void)
+static void test_minefield_with_only_mines(void)
 {
    TEST_IGNORE();
    const char *minefield[] = {
@@ -71,13 +77,13 @@ static void test_annotate_minefield_with_only_mines(void)
       "***"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
+   const size_t rows = 3;
    char **actual = annotate(minefield, rows);
    TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
    free_annotation(actual);
 }
 
-static void test_annotate_mine_surrounded_by_spaces(void)
+static void test_mine_surrounded_by_spaces(void)
 {
    TEST_IGNORE();
    const char *minefield[] = {
@@ -94,13 +100,13 @@ static void test_annotate_mine_surrounded_by_spaces(void)
       "111"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
+   const size_t rows = 3;
    char **actual = annotate(minefield, rows);
    TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
    free_annotation(actual);
 }
 
-static void test_annotate_space_surrounded_by_mines(void)
+static void test_space_surrounded_by_mines(void)
 {
    TEST_IGNORE();
    const char *minefield[] = {
@@ -117,13 +123,13 @@ static void test_annotate_space_surrounded_by_mines(void)
       "***"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
+   const size_t rows = 3;
    char **actual = annotate(minefield, rows);
    TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
    free_annotation(actual);
 }
 
-static void test_annotate_horizontal_line(void)
+static void test_horizontal_line(void)
 {
    TEST_IGNORE();
    const char *minefield[] = {
@@ -136,13 +142,13 @@ static void test_annotate_horizontal_line(void)
       "1*2*1"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
+   const size_t rows = 1;
    char **actual = annotate(minefield, rows);
    TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
    free_annotation(actual);
 }
 
-static void test_annotate_horizontal_line_mines_at_edges(void)
+static void test_horizontal_line_mines_at_edges(void)
 {
    TEST_IGNORE();
    const char *minefield[] = {
@@ -155,13 +161,13 @@ static void test_annotate_horizontal_line_mines_at_edges(void)
       "*1 1*"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
+   const size_t rows = 1;
    char **actual = annotate(minefield, rows);
    TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
    free_annotation(actual);
 }
 
-static void test_annotate_vertical_line(void)
+static void test_vertical_line(void)
 {
    TEST_IGNORE();
    const char *minefield[] = {
@@ -182,13 +188,13 @@ static void test_annotate_vertical_line(void)
       "1"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
+   const size_t rows = 5;
    char **actual = annotate(minefield, rows);
    TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
    free_annotation(actual);
 }
 
-static void test_annotate_vertical_line_mines_at_edges(void)
+static void test_vertical_line_mines_at_edges(void)
 {
    TEST_IGNORE();
    const char *minefield[] = {
@@ -209,13 +215,13 @@ static void test_annotate_vertical_line_mines_at_edges(void)
       "*"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
+   const size_t rows = 5;
    char **actual = annotate(minefield, rows);
    TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
    free_annotation(actual);
 }
 
-static void test_annotate_cross(void)
+static void test_cross(void)
 {
    TEST_IGNORE();
    const char *minefield[] = {
@@ -236,13 +242,13 @@ static void test_annotate_cross(void)
       " 2*2 "
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
+   const size_t rows = 5;
    char **actual = annotate(minefield, rows);
    TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
    free_annotation(actual);
 }
 
-static void test_annotate_large_minefield(void)
+static void test_large_minefield(void)
 {
    TEST_IGNORE();
    const char *minefield[] = {
@@ -265,7 +271,7 @@ static void test_annotate_large_minefield(void)
       "111111"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
+   const size_t rows = 6;
    char **actual = annotate(minefield, rows);
    TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
    free_annotation(actual);
@@ -275,18 +281,18 @@ int main(void)
 {
    UNITY_BEGIN();
 
-   RUN_TEST(test_annotate_no_rows);
-   RUN_TEST(test_annotate_no_columns);
-   RUN_TEST(test_annotate_no_mines);
-   RUN_TEST(test_annotate_minefield_with_only_mines);
-   RUN_TEST(test_annotate_mine_surrounded_by_spaces);
-   RUN_TEST(test_annotate_space_surrounded_by_mines);
-   RUN_TEST(test_annotate_horizontal_line);
-   RUN_TEST(test_annotate_horizontal_line_mines_at_edges);
-   RUN_TEST(test_annotate_vertical_line);
-   RUN_TEST(test_annotate_vertical_line_mines_at_edges);
-   RUN_TEST(test_annotate_cross);
-   RUN_TEST(test_annotate_large_minefield);
+   RUN_TEST(test_no_rows);
+   RUN_TEST(test_no_columns);
+   RUN_TEST(test_no_mines);
+   RUN_TEST(test_minefield_with_only_mines);
+   RUN_TEST(test_mine_surrounded_by_spaces);
+   RUN_TEST(test_space_surrounded_by_mines);
+   RUN_TEST(test_horizontal_line);
+   RUN_TEST(test_horizontal_line_mines_at_edges);
+   RUN_TEST(test_vertical_line);
+   RUN_TEST(test_vertical_line_mines_at_edges);
+   RUN_TEST(test_cross);
+   RUN_TEST(test_large_minefield);
 
    return UNITY_END();
 }
