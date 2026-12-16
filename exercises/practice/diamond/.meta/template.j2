@@ -1,0 +1,20 @@
+{%- import "generator_macros.j2" as m with context -%}
+
+{%- macro render_case(case) -%}
+   const char letter = '{{ case.given }}';
+   const char *expected[] = {
+      // clang-format off
+      {%- for line in case.expected %}
+      {{ line | quote }}
+      {%- if not loop.last %},{% endif %}
+      {%- endfor %}
+      // clang-format on
+   };
+   char **diamond = make_diamond(letter);
+   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, diamond, {{ case.expected | length }});
+   free_diamond(diamond);
+{%- endmacro -%}
+
+{{ m.includes(["stdlib"]) }}
+{{ m.fixtures() }}
+{{ m.render_suite(render_case) }}
