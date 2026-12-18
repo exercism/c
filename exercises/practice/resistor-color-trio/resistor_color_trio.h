@@ -3,11 +3,9 @@
 
 #include <stdint.h>
 
-typedef enum {
-} resistor_band_t;
+typedef enum { } resistor_band_t;
 
-typedef enum {
-} resistor_unit_t;
+typedef enum { } resistor_unit_t;
 
 typedef struct {
    uint16_t value;
