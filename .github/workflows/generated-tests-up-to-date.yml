@@ -1,0 +1,46 @@
+name: Check generated tests
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Runs at 00:00 UTC on the 7th and 21st of every month
+    - cron: '0 0 7,21 * *'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Checkout problem specs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: exercism/problem-specifications
+          ref: main
+          path: problem-specifications
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+
+      - name: Install dependencies
+        run: |
+          pip install jinja2
+
+      - name: Run check
+        id: run_check
+        run: |
+          python bin/generate_tests --check --problem-specifications problem-specifications
+
+      - name: Open GitHub issue on failure
+        if: failure() && steps.run_check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Generated test files are out of date" \
+            --body "The check command failed in workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
