@@ -1,8 +1,6 @@
+#include <stdlib.h>
 #include "test-framework/unity.h"
 #include "diamond.h"
-#include <stdlib.h>
-
-#define ARRAY_SIZE(arr) (sizeof(arr) / sizeof(arr[0]))
 
 void setUp(void)
 {
@@ -12,17 +10,21 @@ void tearDown(void)
 {
 }
 
-static void test_rows_degenerate_case_with_a_single_a_row(void)
+static void test_degenerate_case_with_a_single_a_row(void)
 {
    const char letter = 'A';
-   const char *expected[] = { "A" };
+   const char *expected[] = {
+      // clang-format off
+      "A"
+      // clang-format on
+   };
    char **diamond = make_diamond(letter);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, diamond, ARRAY_SIZE(expected));
+   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, diamond, 1);
    free_diamond(diamond);
 }
 
 static void
-test_rows_degenerate_case_with_no_row_with_3_distinct_groups_of_spaces(void)
+test_degenerate_case_with_no_row_containing_3_distinct_groups_of_spaces(void)
 {
    TEST_IGNORE();   // delete this line to run test
    const char letter = 'B';
@@ -31,15 +33,14 @@ test_rows_degenerate_case_with_no_row_with_3_distinct_groups_of_spaces(void)
       " A ",
       "B B",
       " A "
-      //clang-format on
+      // clang-format on
    };
    char **diamond = make_diamond(letter);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, diamond, ARRAY_SIZE(expected));
+   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, diamond, 3);
    free_diamond(diamond);
 }
 
-static void
-test_rows_smallest_non_degenerate_case_with_odd_diamond_side_length(void)
+static void test_smallest_non_degenerate_case_with_odd_diamond_side_length(void)
 {
    TEST_IGNORE();
    const char letter = 'C';
@@ -53,12 +54,12 @@ test_rows_smallest_non_degenerate_case_with_odd_diamond_side_length(void)
       // clang-format on
    };
    char **diamond = make_diamond(letter);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, diamond, ARRAY_SIZE(expected));
+   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, diamond, 5);
    free_diamond(diamond);
 }
 
 static void
-test_rows_smallest_non_degenerate_case_with_even_diamond_side_length(void)
+test_smallest_non_degenerate_case_with_even_diamond_side_length(void)
 {
    TEST_IGNORE();
    const char letter = 'D';
@@ -74,11 +75,11 @@ test_rows_smallest_non_degenerate_case_with_even_diamond_side_length(void)
       // clang-format on
    };
    char **diamond = make_diamond(letter);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, diamond, ARRAY_SIZE(expected));
+   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, diamond, 7);
    free_diamond(diamond);
 }
 
-static void test_rows_largest_possible_diamond(void)
+static void test_largest_possible_diamond(void)
 {
    TEST_IGNORE();
    const char letter = 'Z';
@@ -138,7 +139,7 @@ static void test_rows_largest_possible_diamond(void)
       // clang-format on
    };
    char **diamond = make_diamond(letter);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, diamond, ARRAY_SIZE(expected));
+   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, diamond, 51);
    free_diamond(diamond);
 }
 
@@ -146,14 +147,12 @@ int main(void)
 {
    UNITY_BEGIN();
 
-   RUN_TEST(test_rows_degenerate_case_with_a_single_a_row);
+   RUN_TEST(test_degenerate_case_with_a_single_a_row);
    RUN_TEST(
-       test_rows_degenerate_case_with_no_row_with_3_distinct_groups_of_spaces);
-   RUN_TEST(
-       test_rows_smallest_non_degenerate_case_with_odd_diamond_side_length);
-   RUN_TEST(
-       test_rows_smallest_non_degenerate_case_with_even_diamond_side_length);
-   RUN_TEST(test_rows_largest_possible_diamond);
+       test_degenerate_case_with_no_row_containing_3_distinct_groups_of_spaces);
+   RUN_TEST(test_smallest_non_degenerate_case_with_odd_diamond_side_length);
+   RUN_TEST(test_smallest_non_degenerate_case_with_even_diamond_side_length);
+   RUN_TEST(test_largest_possible_diamond);
 
    return UNITY_END();
 }
