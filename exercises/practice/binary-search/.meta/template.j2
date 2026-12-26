@@ -1,0 +1,44 @@
+{%- import "generator_macros.j2" as macros with context -%}
+#include "test-framework/unity.h"
+#include "binary_search.h"
+
+void setUp(void)
+{
+}
+
+void tearDown(void)
+{
+}
+
+{% for case in cases -%}
+{%- set func_name = "test_" ~ (case.description | lower | replace(" ", "_") | replace("'", "") | replace("-", "_")) -%}
+static void {{ func_name }}(void)
+{
+   {%- if loop.index0 > 0 %}
+   TEST_IGNORE();{% if loop.index0 == 1 %}   // delete this line to run test{% endif %}
+   {%- endif %}
+   {%- if case.input.array %}
+   int arr[] = { {{ case.input.array | join(", ") }} };
+   size_t length = sizeof(arr) / sizeof(arr[0]);
+   {%- else %}
+   int arr[] = { 1 };
+   size_t length = 0;
+   {%- endif %}
+   {%- if case.expected is mapping and "error" in case.expected %}
+   TEST_ASSERT(NULL == binary_search({{ case.input.value }}, arr, length));
+   {%- else %}
+   TEST_ASSERT(&arr[{{ case.expected }}] == binary_search({{ case.input.value }}, arr, length));
+   {%- endif %}
+}
+
+{% endfor -%}
+int main(void)
+{
+   UNITY_BEGIN();
+
+   {% for case in cases -%}
+   {%- set func_name = "test_" ~ (case.description | lower | replace(" ", "_") | replace("'", "") | replace("-", "_")) -%}
+   RUN_TEST({{ func_name }});
+{% endfor %}
+   return UNITY_END();
+}

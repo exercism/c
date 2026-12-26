@@ -16,7 +16,7 @@ static void test_finds_a_value_in_an_array_with_one_element(void)
    TEST_ASSERT(&arr[0] == binary_search(6, arr, length));
 }
 
-static void test_a_value_in_the_middle_of_an_array(void)
+static void test_finds_a_value_in_the_middle_of_an_array(void)
 {
    TEST_IGNORE();   // delete this line to run test
    int arr[] = { 1, 3, 4, 6, 8, 9, 11 };
@@ -102,7 +102,7 @@ int main(void)
    UNITY_BEGIN();
 
    RUN_TEST(test_finds_a_value_in_an_array_with_one_element);
-   RUN_TEST(test_a_value_in_the_middle_of_an_array);
+   RUN_TEST(test_finds_a_value_in_the_middle_of_an_array);
    RUN_TEST(test_finds_a_value_at_the_beginning_of_an_array);
    RUN_TEST(test_finds_a_value_at_the_end_of_an_array);
    RUN_TEST(test_finds_a_value_in_an_array_of_odd_length);
