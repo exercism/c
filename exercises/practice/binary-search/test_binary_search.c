@@ -64,7 +64,8 @@ static void test_identifies_that_a_value_is_not_included_in_the_array(void)
    TEST_ASSERT(NULL == binary_search(7, arr, length));
 }
 
-static void test_a_value_smaller_than_the_arrays_smallest_value_is_not_found(void)
+static void
+test_a_value_smaller_than_the_arrays_smallest_value_is_not_found(void)
 {
    TEST_IGNORE();
    int arr[] = { 1, 3, 4, 6, 8, 9, 11 };
@@ -111,6 +112,6 @@ int main(void)
    RUN_TEST(test_a_value_larger_than_the_arrays_largest_value_is_not_found);
    RUN_TEST(test_nothing_is_found_in_an_empty_array);
    RUN_TEST(test_nothing_is_found_when_the_left_and_right_bounds_cross);
-   
+
    return UNITY_END();
 }
