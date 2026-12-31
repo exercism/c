@@ -1,12 +1,12 @@
 #include "perfect_numbers.h"
 
-static int aliquot_sum(int n)
+static long long aliquot_sum(int n)
 {
    if (n == 1) {
       return 0;
    }
-   int result = 1;
-   int i;
+   long long result = 1;
+   long long i;
    for (i = 2; i * i < n; ++i) {
       if ((n % i) == 0) {
          result += i + (n / i);
@@ -19,7 +19,7 @@ kind classify_number(int n)
 {
    kind class = ERROR;
    if (n > 0) {
-      int sum = aliquot_sum(n);
+      long long sum = aliquot_sum(n);
       if (sum > n) {
          class = ABUNDANT_NUMBER;
       } else if (sum < n) {
