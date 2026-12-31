@@ -4,7 +4,7 @@
 int steps(int start)
 {
    int step = 0;
-   int number = start;
+   long long number = start;
 
    if (start <= 0) {
       return ERROR_VALUE;
