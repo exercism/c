@@ -99,7 +99,7 @@ test_measure_using_bucket_one_of_size_2_and_bucket_two_of_size_3_start_with_buck
    assert_results_match(expected, actual);
 }
 
-static void test_bucket_one_much_bigger(void)
+static void test_measure_using_bucket_one_much_bigger_than_bucket_two(void)
 {
    TEST_IGNORE();
    bucket_result_t expected = { .possible = true,
@@ -110,7 +110,7 @@ static void test_bucket_one_much_bigger(void)
    assert_results_match(expected, actual);
 }
 
-static void test_bucket_one_much_smaller(void)
+static void test_measure_using_bucket_one_much_smaller_than_bucket_two(void)
 {
    TEST_IGNORE();
    bucket_result_t expected = { .possible = true,
@@ -165,12 +165,9 @@ int main(void)
        test_measure_one_step_using_bucket_one_of_size_1_and_bucket_two_of_size_3_start_with_bucket_two);
    RUN_TEST(
        test_measure_using_bucket_one_of_size_2_and_bucket_two_of_size_3_start_with_bucket_one_and_end_with_bucket_two);
-   RUN_TEST(test_bucket_one_much_bigger);
-
-   RUN_TEST(test_bucket_one_much_smaller);
-
+   RUN_TEST(test_measure_using_bucket_one_much_bigger_than_bucket_two);
+   RUN_TEST(test_measure_using_bucket_one_much_smaller_than_bucket_two);
    RUN_TEST(test_not_possible_to_reach_the_goal);
-
    RUN_TEST(
        test_with_the_same_buckets_but_a_different_goal_then_it_is_possible);
    RUN_TEST(test_goal_larger_than_both_buckets_is_impossible);
