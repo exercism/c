@@ -156,7 +156,8 @@ static void test_y_as_second_letter_in_two_letter_word(void)
 static void test_a_whole_phrase(void)
 {
    TEST_IGNORE();
-   check_translate("quick fast run", "ickquay astfay unray");
+   check_translate("why do squids enjoy xrays",
+                   "ywhay oday idssquay enjoyay xraysay");
 }
 
 int main(void)
