@@ -36,6 +36,19 @@ static void test_arbitrary_single_byte(void)
    TEST_ASSERT_EQUAL_HEX8_ARRAY(expected, response, expected_len);
 }
 
+static void test_asymmetric_single_byte(void)
+{
+   TEST_IGNORE();
+   uint32_t integers[1] = { 0x53 };
+   size_t input_len = 1;
+   uint8_t response[BUFFER_SIZE];
+   uint8_t expected[1] = { 0x53 };
+   int expected_len = 1;
+   int response_len = encode(integers, input_len, response);
+   TEST_ASSERT_EQUAL_INT(expected_len, response_len);
+   TEST_ASSERT_EQUAL_HEX8_ARRAY(expected, response, expected_len);
+}
+
 static void test_largest_single_byte(void)
 {
    TEST_IGNORE();
@@ -69,6 +82,19 @@ static void test_arbitrary_double_byte(void)
    size_t input_len = 1;
    uint8_t response[BUFFER_SIZE];
    uint8_t expected[2] = { 0xc0, 0x0 };
+   int expected_len = 2;
+   int response_len = encode(integers, input_len, response);
+   TEST_ASSERT_EQUAL_INT(expected_len, response_len);
+   TEST_ASSERT_EQUAL_HEX8_ARRAY(expected, response, expected_len);
+}
+
+static void test_asymmetric_double_byte(void)
+{
+   TEST_IGNORE();
+   uint32_t integers[1] = { 0xad };
+   size_t input_len = 1;
+   uint8_t response[BUFFER_SIZE];
+   uint8_t expected[2] = { 0x81, 0x2d };
    int expected_len = 2;
    int response_len = encode(integers, input_len, response);
    TEST_ASSERT_EQUAL_INT(expected_len, response_len);
@@ -114,6 +140,19 @@ static void test_arbitrary_triple_byte(void)
    TEST_ASSERT_EQUAL_HEX8_ARRAY(expected, response, expected_len);
 }
 
+static void test_asymmetric_triple_byte(void)
+{
+   TEST_IGNORE();
+   uint32_t integers[1] = { 0x1d59c };
+   size_t input_len = 1;
+   uint8_t response[BUFFER_SIZE];
+   uint8_t expected[3] = { 0x87, 0xab, 0x1c };
+   int expected_len = 3;
+   int response_len = encode(integers, input_len, response);
+   TEST_ASSERT_EQUAL_INT(expected_len, response_len);
+   TEST_ASSERT_EQUAL_HEX8_ARRAY(expected, response, expected_len);
+}
+
 static void test_largest_triple_byte(void)
 {
    TEST_IGNORE();
@@ -153,6 +192,19 @@ static void test_arbitrary_quadruple_byte(void)
    TEST_ASSERT_EQUAL_HEX8_ARRAY(expected, response, expected_len);
 }
 
+static void test_asymmetric_quadruple_byte(void)
+{
+   TEST_IGNORE();
+   uint32_t integers[1] = { 0x357704 };
+   size_t input_len = 1;
+   uint8_t response[BUFFER_SIZE];
+   uint8_t expected[4] = { 0x81, 0xd5, 0xee, 0x04 };
+   int expected_len = 4;
+   int response_len = encode(integers, input_len, response);
+   TEST_ASSERT_EQUAL_INT(expected_len, response_len);
+   TEST_ASSERT_EQUAL_HEX8_ARRAY(expected, response, expected_len);
+}
+
 static void test_largest_quadruple_byte(void)
 {
    TEST_IGNORE();
@@ -186,6 +238,19 @@ static void test_arbitrary_quintuple_byte(void)
    size_t input_len = 1;
    uint8_t response[BUFFER_SIZE];
    uint8_t expected[5] = { 0x8f, 0xf8, 0x80, 0x80, 0x0 };
+   int expected_len = 5;
+   int response_len = encode(integers, input_len, response);
+   TEST_ASSERT_EQUAL_INT(expected_len, response_len);
+   TEST_ASSERT_EQUAL_HEX8_ARRAY(expected, response, expected_len);
+}
+
+static void test_asymmetric_quintuple_byte(void)
+{
+   TEST_IGNORE();
+   uint32_t integers[1] = { 0x86656105 };
+   size_t input_len = 1;
+   uint8_t response[BUFFER_SIZE];
+   uint8_t expected[5] = { 0x88, 0xb3, 0x95, 0xc2, 0x05 };
    int expected_len = 5;
    int response_len = encode(integers, input_len, response);
    TEST_ASSERT_EQUAL_INT(expected_len, response_len);
@@ -351,18 +416,23 @@ int main(void)
 
    RUN_TEST(test_zero);
    RUN_TEST(test_arbitrary_single_byte);
+   RUN_TEST(test_asymmetric_single_byte);
    RUN_TEST(test_largest_single_byte);
    RUN_TEST(test_smallest_double_byte);
    RUN_TEST(test_arbitrary_double_byte);
+   RUN_TEST(test_asymmetric_double_byte);
    RUN_TEST(test_largest_double_byte);
    RUN_TEST(test_smallest_triple_byte);
    RUN_TEST(test_arbitrary_triple_byte);
+   RUN_TEST(test_asymmetric_triple_byte);
    RUN_TEST(test_largest_triple_byte);
    RUN_TEST(test_smallest_quadruple_byte);
    RUN_TEST(test_arbitrary_quadruple_byte);
+   RUN_TEST(test_asymmetric_quadruple_byte);
    RUN_TEST(test_largest_quadruple_byte);
    RUN_TEST(test_smallest_quintuple_byte);
    RUN_TEST(test_arbitrary_quintuple_byte);
+   RUN_TEST(test_asymmetric_quintuple_byte);
    RUN_TEST(test_maximum_32_bit_integer_input);
    RUN_TEST(test_two_single_byte_values);
    RUN_TEST(test_two_multi_byte_values);
