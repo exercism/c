@@ -91,6 +91,13 @@ static void test_shouting_gibberish(void)
    TEST_ASSERT_EQUAL_STRING("Whoa, chill out!", hey_bob("FCECDFCAAB"));
 }
 
+static void test_shouting_a_statement_containing_a_question_mark(void)
+{
+   TEST_IGNORE();
+   TEST_ASSERT_EQUAL_STRING("Whoa, chill out!",
+                            hey_bob("DO LIONS EAT PEOPLE? AHHHHH."));
+}
+
 static void test_shouting_numbers(void)
 {
    TEST_IGNORE();
@@ -189,6 +196,7 @@ int main(void)
    RUN_TEST(test_ending_with_whitespace);
    RUN_TEST(test_multiple_line_question);
    RUN_TEST(test_shouting_gibberish);
+   RUN_TEST(test_shouting_a_statement_containing_a_question_mark);
    RUN_TEST(test_shouting_numbers);
    RUN_TEST(test_shouting_with_special_characters);
    RUN_TEST(test_shouting_with_no_exclamation_mark);
