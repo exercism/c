@@ -277,6 +277,25 @@ static void test_large_garden(void)
    free_annotation(actual);
 }
 
+static void test_multiple_adjacent_flowers(void)
+{
+   TEST_IGNORE();
+   const char *garden[] = {
+      // clang-format off
+      " ** "
+      // clang-format on
+   };
+   const char *expected[] = {
+      // clang-format off
+      "1**1"
+      // clang-format on
+   };
+   const size_t rows = 1;
+   char **actual = annotate(garden, rows);
+   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
+   free_annotation(actual);
+}
+
 int main(void)
 {
    UNITY_BEGIN();
@@ -293,6 +312,7 @@ int main(void)
    RUN_TEST(test_vertical_line_flowers_at_edges);
    RUN_TEST(test_cross);
    RUN_TEST(test_large_garden);
+   RUN_TEST(test_multiple_adjacent_flowers);
 
    return UNITY_END();
 }
