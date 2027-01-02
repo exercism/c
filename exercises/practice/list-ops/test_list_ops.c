@@ -367,6 +367,21 @@ static void test_reverse_non_empty_list(void)
    call_delete_list(&actual);
 }
 
+static void test_reverse_non_empty_odd_length_list(void)
+{
+
+   TEST_IGNORE();
+   list = new_list(7, (list_element_t[]){ 1, 3, 5, 7, 9, 11, 13 });
+   size_t expected_length = 7;
+   list_element_t expected_elements[] = { 13, 11, 9, 7, 5, 3, 1 };
+
+   actual = reverse_list(list);
+   check_lists_match(expected_length, expected_elements, actual);
+
+   call_delete_list(&list);
+   call_delete_list(&actual);
+}
+
 int main(void)
 {
    UNITY_BEGIN();
@@ -381,6 +396,7 @@ int main(void)
    RUN_TEST(test_length_non_empty_list);
    RUN_TEST(test_map_empty_list);
    RUN_TEST(test_map_non_empty_list);
+   RUN_TEST(test_reverse_non_empty_odd_length_list);
    RUN_TEST(test_foldl_empty_list);
    RUN_TEST(
        test_foldl_direction_independent_function_applied_to_non_empty_list);
