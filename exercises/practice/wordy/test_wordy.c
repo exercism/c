@@ -19,11 +19,55 @@ static void test_just_a_number(void)
    TEST_ASSERT_EQUAL_INT(expected, result);
 }
 
-static void test_addition(void)
+static void test_just_a_zero(void)
 {
    TEST_IGNORE();   // delete this line to run test
+   const char *question = "What is 0?";
+   const int expected = 0;
+   int result;
+   bool success = answer(question, &result);
+   TEST_ASSERT_TRUE(success);
+   TEST_ASSERT_EQUAL_INT(expected, result);
+}
+
+static void test_just_a_negative_number(void)
+{
+   TEST_IGNORE();
+   const char *question = "What is -123?";
+   const int expected = -123;
+   int result;
+   bool success = answer(question, &result);
+   TEST_ASSERT_TRUE(success);
+   TEST_ASSERT_EQUAL_INT(expected, result);
+}
+
+static void test_addition(void)
+{
+   TEST_IGNORE();
    const char *question = "What is 1 plus 1?";
    const int expected = 2;
+   int result;
+   bool success = answer(question, &result);
+   TEST_ASSERT_TRUE(success);
+   TEST_ASSERT_EQUAL_INT(expected, result);
+}
+
+static void test_addition_with_a_left_hand_zero(void)
+{
+   TEST_IGNORE();
+   const char *question = "What is 0 plus 2?";
+   const int expected = 2;
+   int result;
+   bool success = answer(question, &result);
+   TEST_ASSERT_TRUE(success);
+   TEST_ASSERT_EQUAL_INT(expected, result);
+}
+
+static void test_addition_with_a_right_hand_zero(void)
+{
+   TEST_IGNORE();
+   const char *question = "What is 3 plus 0?";
+   const int expected = 3;
    int result;
    bool success = answer(question, &result);
    TEST_ASSERT_TRUE(success);
@@ -250,7 +294,11 @@ int main(void)
    UNITY_BEGIN();
 
    RUN_TEST(test_just_a_number);
+   RUN_TEST(test_just_a_zero);
+   RUN_TEST(test_just_a_negative_number);
    RUN_TEST(test_addition);
+   RUN_TEST(test_addition_with_a_left_hand_zero);
+   RUN_TEST(test_addition_with_a_right_hand_zero);
    RUN_TEST(test_more_addition);
    RUN_TEST(test_addition_with_negative_numbers);
    RUN_TEST(test_large_addition);
