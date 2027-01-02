@@ -148,6 +148,19 @@ static void test_horizontal_line(void)
    free_annotation(actual);
 }
 
+static void test_multiple_adjacent_flowers(void)
+{
+   TEST_IGNORE();
+   const char *garden[] = { " ** " };
+   const char *expected[] = { "1**1"
+
+   };
+   const size_t rows = 1;
+   char **actual = annotate(garden, rows);
+   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
+   free_annotation(actual);
+}
+
 static void test_horizontal_line_flowers_at_edges(void)
 {
    TEST_IGNORE();
@@ -288,6 +301,7 @@ int main(void)
    RUN_TEST(test_flower_surrounded_by_spaces);
    RUN_TEST(test_space_surrounded_by_flowers);
    RUN_TEST(test_horizontal_line);
+   RUN_TEST(test_multiple_adjacent_flowers);
    RUN_TEST(test_horizontal_line_flowers_at_edges);
    RUN_TEST(test_vertical_line);
    RUN_TEST(test_vertical_line_flowers_at_edges);

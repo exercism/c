@@ -30,6 +30,9 @@ description = "space surrounded by flowers"
 [272d2306-9f62-44fe-8ab5-6b0f43a26338]
 description = "horizontal line"
 
+[6e4ac13a-3e43-4728-a2e3-3551d4b1a996]
+description = "multiple adjacent flowers"
+
 [c6f0a4b2-58d0-4bf6-ad8d-ccf4144f1f8e]
 description = "horizontal line, flowers at edges"
 
